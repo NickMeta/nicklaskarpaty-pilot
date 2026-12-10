@@ -70,6 +70,34 @@
       // Om filmen fortfarande står still efter några sekunder visas knappen
       setTimeout(function () { if (v.paused) showBtn(); }, 2500);
     }
+    // Mjuk slinga: tona till svart strax före slutet, starta om, tona upp
+    var veil = $('.hero .veil');
+    if (veil && !reduce) {
+      v.loop = false;
+      var watch = function () {
+        if (v.duration && !v.paused && v.duration - v.currentTime < 0.55) veil.classList.add('on');
+        requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
+      v.addEventListener('ended', function () {
+        veil.classList.add('on');
+        setTimeout(function () {
+          v.currentTime = 0;
+          var r = v.play();
+          var lift = function () { veil.classList.add('up'); veil.classList.remove('on'); setTimeout(function () { veil.classList.remove('up'); }, 800); };
+          if (r && r.then) r.then(lift, function () { lift(); showBtn(); }); else lift();
+        }, 100);
+      });
+    }
+    // Pausa filmen när den inte syns, spara batteri och processor
+    if ('IntersectionObserver' in window && !reduce) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) { if (v.paused && vb && vb.hidden) v.play().catch(function () {}); }
+          else if (!v.paused) v.pause();
+        });
+      }, { threshold: 0.05 }).observe(v);
+    }
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var tick = function () { var t = v.currentTime || 0; if (tc) tc.textContent = pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(Math.floor(t) % 60) + ':' + pad(Math.floor((t % 1) * 25)); if (!v.paused) requestAnimationFrame(tick); };
     v.addEventListener('play', tick); v.addEventListener('timeupdate', function () { if (v.paused) tick(); });
@@ -85,4 +113,20 @@
 
   // Loggor som inte laddar ersätts med namnet
   $$('img.lg').forEach(function (im) { var swap = function () { var s = document.createElement('span'); s.className = 'lgtxt'; s.textContent = im.alt; im.replaceWith(s); }; if (im.complete && im.naturalWidth === 0 && im.currentSrc) swap(); else im.addEventListener('error', swap); });
+
+  // Block som ligger under första skärmen glider in när de kommer i bild, några i taget
+  if ('IntersectionObserver' in window && !reduce) {
+    var els = $$('main .tile, main .block h2, main .quotes, main .logos, main .post-list > *').filter(function (el) {
+      return el.getBoundingClientRect().top > window.innerHeight;
+    });
+    var io = new IntersectionObserver(function (es) {
+      var n = 0;
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.style.setProperty('--d', (n++ * 0.08) + 's');
+        en.target.classList.add('in'); io.unobserve(en.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+  }
 })();
