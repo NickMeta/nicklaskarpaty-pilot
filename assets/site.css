@@ -100,10 +100,10 @@ p { margin: 0; }
 .lg { height: var(--h, 26px); width: auto; max-width: 100%; filter: brightness(0) invert(1); opacity: .6; transition: opacity .25s; }
 .lg:hover { opacity: 1; }
 /* Kundloggor: små, jämnstora, i samma gråton */
-.logos.clients { grid-template-columns: repeat(4, 1fr); gap: 26px 18px; }
-@media (min-width: 760px) { .logos.clients { grid-template-columns: repeat(8, 1fr); gap: 34px 24px; } }
-.logos.clients li { min-height: 40px; }
-.lg.cl { height: auto; max-height: 40px; filter: none; opacity: .55; }
+.logos.clients { grid-template-columns: repeat(4, 1fr); gap: 36px 20px; }
+@media (min-width: 760px) { .logos.clients { grid-template-columns: repeat(6, 1fr); gap: 56px 48px; max-width: 900px; margin-inline: auto; } }
+.logos.clients li { min-height: 30px; }
+.lg.cl { height: auto; max-height: 32px; filter: none; opacity: .5; }
 .lg.cl:hover { opacity: .95; }
 .logos.gear { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 30px 40px; }
 @media (max-width: 759px) { .logos.gear { justify-content: center; gap: 26px 34px; } }

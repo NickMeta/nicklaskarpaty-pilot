@@ -56,8 +56,8 @@ def client_logos(items=None):
     for name, path in (items or CLIENTS):
         w, h = Image.open(os.path.join(ROOT, path)).size
         ratio = w / h
-        height = max(18, min(40, (1900 / ratio) ** 0.5))
-        width = min(124, height * ratio)
+        height = max(14, min(32, (900 / ratio) ** 0.5))
+        width = min(92, height * ratio)
         height = width / ratio
         lis.append(f'<li><img class="lg cl" src="{asset(path)}" alt="{e(name)}" width="{round(width)}" height="{round(height)}" loading="lazy"></li>')
     return '<ul class="logos clients">' + "".join(lis) + "</ul>"

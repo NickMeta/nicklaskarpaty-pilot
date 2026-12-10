@@ -92,7 +92,8 @@ WM = "https://upload.wikimedia.org/wikipedia/"
 # Startsidan: bara de största namnen. Officiella loggor (Wikimedia Commons), gjorda vita, i media/logos/top/.
 CLIENTS = [(n, "media/logos/top/" + f + ".png") for n, f in [
     ("SVT", "svt"), ("BBC", "bbc"), ("FOX", "fox"), ("Google", "google"),
-    ("Spotify", "spotify"), ("Klarna", "klarna"), ("Polestar", "polestar"), ("ICA", "ica"),
+    ("Spotify", "spotify"), ("Klarna", "klarna"),
+    ("Polestar", "polestar"), ("IKEA", "ikea"), ("Volvo", "volvo"), ("Zeekr", "zeekr"), ("H&M", "hm"), ("Uniqlo", "uniqlo"),
 ]]
 
 # Hela kundlistan från Wix-sidan, till branded-sidan. Utklippta ur skärmdumpen, byts mot riktiga loggfiler.
