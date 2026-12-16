@@ -389,7 +389,7 @@ def genre_page(p, key):
     blocks, hero_id = strip_before_title(p["blocks"])
     intro_text = first_text(blocks)
     # Spelbara filmer först, sedan stillbilder från filmer som bara finns på Wix
-    films = FILMS.get(key, []) if key != "doc" else []
+    films = FILMS.get(key, [])
     playable = [f for f in films if f["p"] != "link"]
     stills = [f for f in films if f["p"] == "link"]
     feature = tiles = extra = ""

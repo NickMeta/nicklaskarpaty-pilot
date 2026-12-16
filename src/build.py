@@ -222,7 +222,7 @@ def home():
   <div class="txt"><p class="label-sm">From the blog</p><h3>{e(VP_POST['title'])}</h3><p>An honest assessment of what an LED volume delivers on set, and where it doesn't fit.</p><span class="tlink">Read the article</span></div>
 </a>"""
         else:
-            right = '<div class="tiles">' + "".join(tile(f) for f in FILMS[g["key"]]) + "</div>"
+            right = '<div class="tiles">' + "".join(tile(f) for f in FILMS[g["key"]][:HOME_COUNT.get(g["key"], 6)]) + "</div>"
         blocks.append(f"""
 <section class="block" id="{g['key']}" aria-labelledby="{g['key']}-h"><div class="wrap grid">
   <div class="label"><h2 id="{g['key']}-h">{e(g['name'])}</h2><p>{e(g['blurb'])}</p><a class="tlink" href="{url(g['href'])}">More {e(g['name'].split(' &')[0].lower())}</a></div>
@@ -247,7 +247,7 @@ def home():
     <p class="role">Cinematographer · Director of Photography</p>
     <h1>Nicklas Karpaty<span class="fsf">, FSF</span></h1>
     <p class="where">{LOCATION}</p>
-    <button class="reel" type="button" data-play="vimeo:{SHOWREEL['id']}" data-title="Showreel · {NAME_FULL}">{PLAY}Play showreel</button>
+    <button class="reel" type="button" data-play="{SHOWREEL['p']}:{SHOWREEL['id']}" data-title="Showreel · {NAME_FULL}">{PLAY}Play showreel</button>
   </div></div>
   <button class="gtoggle" id="gt" type="button" aria-pressed="true">Frame guide: on</button>
 </section>
@@ -321,7 +321,7 @@ def drama():
       <h1>Drama &amp; Fiction Cinematography</h1>
       <p class="intro">Every script asks for its own visual language. My job is to find it, and to make sure the image serves the emotional core of the story.</p>
     </header>
-    <button class="feature" type="button" data-play="vimeo:{first['id']}" data-title="{e(first['t'])} · {e(first['s'])}">
+    <button class="feature" type="button" data-play="{first['p']}:{first['id']}" data-title="{e(first['t'])} · {e(first['s'])}">
       <img src="{src(first['img'])}" alt="Still from {e(first['t'])}">
       <span class="cap"><span><b>{e(first['t'])}</b><small>{e(first['s'])}</small></span><span class="pill">{PLAY}Play scene</span></span>
     </button>

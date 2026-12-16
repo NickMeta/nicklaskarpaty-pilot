@@ -16,7 +16,7 @@ SOCIAL = [
     ("Facebook", "https://www.facebook.com/cinematographer.nk"),
 ]
 
-SHOWREEL = {"p": "vimeo", "id": "908412577", "t": "Showreel", "s": NAME_FULL}
+SHOWREEL = {"p": "bunny", "id": "9f414360-d257-4ccb-8c5b-b00e6a469b9d", "t": "Showreel", "s": NAME_FULL}
 
 
 def wix(media_id, w=1280, h=None):
@@ -35,30 +35,71 @@ def yt_img(i):
 
 
 # Filmerna är samma Vimeo- och YouTube-länkar som på Wix-sidan.
+# Filmerna ligger i Nicklas Bunny Stream-bibliotek "Portfolios" (836696).
+# Varje rad: titel, undertitel, video-ID och miniatyrbildens filnamn i Bunny.
+BUNNY_LIB = "836696"
+BUNNY_CDN = "https://vz-4fa8cbe4-d2f.b-cdn.net"
+
+
+def bunny(t, s, vid, thumb):
+    return {"t": t, "s": s, "p": "bunny", "id": vid, "img": f"{BUNNY_CDN}/{vid}/{thumb}"}
+
+
 FILMS = {
     "drama": [
-        {"t": "Black Lake S2", "s": "Series, short sequence", "p": "vimeo", "id": "905125396", "img": vimeo_img("1786249766-18f5787ae5be890677a21ea2e534db5dfbacf83149ac4ed9a065fac9e1ce5164-d")},
-        {"t": "Belief", "s": "Short fiction", "p": "vimeo", "id": "904803629", "img": vimeo_img("1785649490-4cc3ab5755b26600eb275c687a155ec292c36f5ee6025c611b277db7b64a816c-d")},
-        {"t": "Golden Disc", "s": "Short sequence", "p": "vimeo", "id": "905171684", "img": vimeo_img("1786312084-34e5a7f2259132ea88b90a78019e351739599fb2f4753c169e5d92d7fb51348a-d")},
-        {"t": "The Silence", "s": "Drama", "p": "vimeo", "id": "201880526", "img": vimeo_img("1785661089-8e2552cc61a32eb39164d51c3f85380ef4c0ffd38960b6f8f636489e58148988-d_1920x1080")},
+        bunny("Black Lake S2", "Drama series", "3959d7c4-799f-4751-9787-095d3dad7bc4", "thumbnail_28ffb43c.jpg"),
+        bunny("Belief", "Short film", "2fd106fc-ccee-4396-948d-f8681f27d9ca", "thumbnail_b911b44a.jpg"),
+        bunny("Golden Disc", "Short film", "2158aa50-16e4-491c-8f6d-24a3eb4915ef", "thumbnail_bd796f7b.jpg"),
+        bunny("The Silence", "Short film", "c442d8c0-9c10-4874-aa84-ca89f96f1b09", "thumbnail_1d546b7a.jpg"),
+        bunny("Call of Cthulhu: Studier av mörket", "Trailer", "e18f68b3-7b8a-4789-a82a-7f26ff55d21b", "thumbnail_e9318c67.jpg"),
         {"t": "SVT Molanders", "s": "Intro scene", "p": "vimeo", "id": "251651412", "img": vimeo_img("678164383-f007c2d7f6376d7f7d7e7061a2ba3783233a787367a7419a9358dec904ae6c57-d")},
+        bunny("Napoleon Majoran", "Music video", "7f5cc2b8-926a-45bc-8a4e-b8269d4a6310", "thumbnail_e5c1740b.jpg"),
     ],
     "branded": [
-        {"t": "ZEEKR 007", "s": "Design film", "p": "link", "href": "/branded-cinematography", "img": "media/img/branded-zeekr-007.jpg"},
-        {"t": "Volvo, In good hands", "s": "Campaign film", "p": "link", "href": "/branded-cinematography", "img": "media/img/branded-volvo-in-good-hands.jpg"},
+        bunny("Zeekr 007", "Design film", "5244615d-e840-4937-b6d8-53db5a6e3875", "thumbnail_8fee1829.jpg"),
+        bunny("Volvo, In good hands", "Campaign film", "49d01c30-a9c9-4c1c-9b89-f6589e7b9e84", "thumbnail_0d0be466.jpg"),
+        bunny("Polestar, Pushing the prototype", "Brand film", "a1b63789-c6df-4512-aba1-f31a23a16787", "thumbnail_f5adbc2c.jpg"),
+        bunny("IKEA, Bring Your Own Chair", "Behind the scenes", "dfd3af7f-1326-4682-9450-1825fd01bcbb", "thumbnail_feaa453c.jpg"),
+        bunny("LO", "Campaign film", "164a9fbc-1192-4264-9fde-ec93232419ca", "thumbnail_481b5f8b.jpg"),
+        bunny("Reach for Change", "Campaign film", "70da7c62-993e-4292-802f-4eafaa7d0c4d", "thumbnail_f9ac4740.jpg"),
         {"t": "Polestar Precept", "s": "From Concept to Car, ep. 3", "p": "youtube", "id": "GmVsIdWZknA", "img": yt_img("GmVsIdWZknA")},
-        {"t": "LO", "s": "Campaign film", "p": "link", "href": "/branded-cinematography", "img": "media/img/branded-lo.jpg"},
-        {"t": "Reach for Change", "s": "Film", "p": "link", "href": "/branded-cinematography", "img": "media/img/branded-reach-for-change.jpg"},
+        bunny("IKEA, One Home Two Lives", "Commercial", "559269a1-8672-4e00-8c9b-2434d1cd0927", "thumbnail.jpg"),
+        bunny("IKEA, Synchronized", "Commercial", "037ced71-f01d-4797-a29a-9032414b0f81", "thumbnail_184de739.jpg"),
+        bunny("IKEA, Sustainable", "Commercial", "e9be0d41-149a-444f-9950-119cb15f6db3", "thumbnail_d70dcd84.jpg"),
+        bunny("IKEA, Super-8", "Commercial", "e567d9bb-6663-4b31-96d9-7e8c9a7d65c5", "thumbnail_ee6c11fe.jpg"),
+        bunny("IKEA, Indoor playground", "Commercial", "ffc7af87-bd3a-4a1b-a1c5-a483f1bf753e", "thumbnail_90064a71.jpg"),
+        bunny("IKEA, Your Kitchen Island", "Commercial", "678cc2e3-5341-436a-9335-c6cfaebf82c9", "thumbnail_74c28620.jpg"),
+        bunny("IKEA, Sofas", "Commercial", "9daaebbe-16d9-4f84-a505-a7162b37fb85", "thumbnail_b72692ba.jpg"),
+        bunny("IKEA, Easy in Easy out", "Commercial", "4f272a87-9173-4967-8466-5ccc2ecdc41a", "thumbnail_43c429c3.jpg"),
+        bunny("IKEA, Bedrooms", "Commercial", "2d23c8b2-b7c4-4129-9f06-67788cee2e53", "thumbnail_feba941e.jpg"),
+        bunny("IKEA, Bed Linens", "Commercial", "c3ce3571-f74f-4f49-8611-70096eac5dff", "thumbnail_32be9d1c.jpg"),
+        bunny("IKEA, Dining Table", "Commercial", "9b22cc36-6f34-4834-a001-d1d8a8a04785", "thumbnail_7aeea031.jpg"),
+        bunny("IKEA, Painting", "Commercial", "5d818973-e0b4-4a94-bb44-373ea0a2af8a", "thumbnail_9a0c4ad1.jpg"),
+        bunny("IKEA, Cots", "Commercial", "fae2e739-9382-495b-9579-cc2dbc164fa5", "thumbnail_de07843f.jpg"),
+        bunny("IKEA, Clothes Swap", "Commercial", "ecb482ce-982b-4342-bdc3-d219dcd27629", "thumbnail_6f081f75.jpg"),
+        bunny("JM, Nykär", "Commercial", "fd3f11f4-3bf8-47d5-a468-9dea5d531a2e", "thumbnail_e62c1fc9.jpg"),
+        bunny("Recharge, The Cottage", "Commercial", "ce3d793a-bda3-407e-acf7-25b566f51ca3", "thumbnail_5143b92e.jpg"),
+        bunny("Recharge, At Sea", "Commercial", "bbcfcf1f-63de-42c1-b7d0-2d601770f611", "thumbnail_0ea3ba14.jpg"),
+        bunny("Pinchos", "Brand film", "ddb4244d-38e1-43f5-96c1-6f9f7dba64b1", "thumbnail_a0b7d552.jpg"),
+        bunny("Fina Bönan", "Commercial", "c7db182f-abf7-4b7e-8685-f108d89df717", "thumbnail_cad3ec6d.jpg"),
+        bunny("Ascom, Care Communications", "Brand film", "65157305-d32f-46f4-af3a-28f39682a724", "thumbnail_4d06bfb5.jpg"),
+        bunny("Nordic InfuCare, New Initiative", "Brand film", "5d810594-f94c-4ed7-ae59-ad5d12bb26d6", "thumbnail_e225c99c.jpg"),
+        bunny("Sunt Arbetsliv, Prehabguiden", "Information film", "9783ec71-84f4-4e28-9836-1d6580322ee3", "thumbnail_0dd3fbc2.jpg"),
+        bunny("ICA, Less is more", "Social, vertical", "3ae96f48-c52c-4647-81fe-c96758115db1", "thumbnail_a9040769.jpg"),
+        bunny("ICA, Maxi", "Social, vertical", "92a16a94-b76d-4198-8c3c-df92e3854233", "thumbnail_8a900c4c.jpg"),
         {"t": "Speedy Casino", "s": "TVC", "p": "youtube", "id": "ILgqP-ep7sE", "img": yt_img("ILgqP-ep7sE")},
     ],
-    # Stillbilder från dokumentärsidan på Wix. Fler klipp kommer.
     "doc": [
-        {"t": "Documentary", "s": "Observational", "p": "link", "href": "/documentary-cinematography", "img": "media/img/doc-01.jpg"},
-        {"t": "Documentary", "s": "Long-form", "p": "link", "href": "/documentary-cinematography", "img": "media/img/doc-02.jpg"},
-        {"t": "Documentary", "s": "On location", "p": "link", "href": "/documentary-cinematography", "img": "media/img/doc-03.jpg"},
-        {"t": "Documentary", "s": "Observational", "p": "link", "href": "/documentary-cinematography", "img": "media/img/doc-04.jpg"},
+        bunny("Ibrahim's Journey", "Documentary", "a973ddcd-94a5-47ab-a4b7-24ff1bbf7169", "thumbnail_921386c7.jpg"),
+        bunny("Château Smith Haut Lafitte, Care", "Documentary", "c91b1826-e239-47a8-8d21-006c969cb9ee", "thumbnail_543b52b1.jpg"),
+        bunny("Reach for Change, Tanzania", "Documentary", "a90d32fe-fa88-4df0-b334-9f3af80fde78", "thumbnail_0d88ce80.jpg"),
+        bunny("Reach for Change, Rwanda", "Documentary", "e2596132-af21-41e1-9ed0-84a44530575f", "thumbnail_cb22c0c0.jpg"),
+        bunny("Ascom, Tammy's Story", "Documentary", "97c53c64-0ea6-4061-a385-a7b2aef3b405", "thumbnail_20db5c22.jpg"),
+        bunny("IKEA, Cultivating Creativity", "Documentary", "f113aea5-9c87-49a1-93b3-cfc863bbf414", "thumbnail_d7b1ea20.jpg"),
     ],
 }
+# Antal filmer per genre på startsidan. Resten visas på genresidan.
+HOME_COUNT = {"drama": 6, "branded": 6, "doc": 4}
 
 GENRES = [
     {"key": "drama", "name": "Drama & Fiction", "href": "/drama-cinematography",
