@@ -234,6 +234,7 @@ def home():
 <section class="hero" aria-label="Showreel">
   <div class="stage">
   <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="{asset('media/hero-poster.jpg')}"><source src="{asset('media/hero.mp4')}" type="video/mp4"></video>
+  <script>(function(){{var v=document.getElementById('hero-video'),c=navigator.connection;if((window.innerWidth*(window.devicePixelRatio||1))>=1500&&!(c&&c.saveData)){{v.src="{asset('media/hero-1080.mp4')}";v.load();}}}})();</script>
   <div class="veil" aria-hidden="true"></div>
   <button class="vplay" id="vplay" type="button" hidden aria-label="Play background film">{PLAY}</button>
   <div class="guide" id="guide" aria-hidden="true">
