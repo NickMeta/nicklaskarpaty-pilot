@@ -56,12 +56,12 @@ FILMS = {
         bunny("The Silence", "Short film", "c442d8c0-9c10-4874-aa84-ca89f96f1b09", "thumbnail_1d546b7a.jpg"),
         bunny("Silence", "Short film", "801952a7-aba0-4af7-9190-09d104053434", "thumbnail.jpg"),
         bunny("Ibrahim's Journey", "Short film", "a973ddcd-94a5-47ab-a4b7-24ff1bbf7169", "thumbnail_921386c7.jpg"),
+        {"t": "Fallet Hagamannen", "s": "Drama documentary, trailer", "p": "youtube", "id": "94LsxfBBANs", "img": f"https://i.ytimg.com/vi/94LsxfBBANs/maxresdefault.jpg"},
     ],
     "doc": [
         {"t": "The Queen and I", "s": "Feature documentary, trailer", "p": "youtube", "id": "BLQ9DbhnIRQ", "img": f"https://i.ytimg.com/vi/BLQ9DbhnIRQ/hqdefault.jpg"},
         {"t": "Never Give Up Son", "s": "Documentary, trailer", "p": "youtube", "id": "LIP5n66ZJHk", "img": f"https://i.ytimg.com/vi/LIP5n66ZJHk/maxresdefault.jpg"},
         {"t": "The Man Behind the Throne", "s": "Feature documentary, trailer", "p": "youtube", "id": "oE5xa_0Wr7E", "img": f"https://i.ytimg.com/vi/oE5xa_0Wr7E/maxresdefault.jpg"},
-        {"t": "Fallet Hagamannen", "s": "Documentary, trailer", "p": "youtube", "id": "94LsxfBBANs", "img": f"https://i.ytimg.com/vi/94LsxfBBANs/maxresdefault.jpg"},
     ],
     "bdoc": [
         bunny("Polestar, Pushing the prototype", "Brand documentary", "a1b63789-c6df-4512-aba1-f31a23a16787", "thumbnail_f5adbc2c.jpg"),
@@ -119,6 +119,31 @@ FILMS = {
 }
 # Antal filmer per genre på startsidan. Documentary visar två av varje del.
 HOME_COUNT = {"drama": 6, "branded": 6}
+
+# Branded delas i kategorier. Nyckel = filmens id, värde = kategori.
+BRANDED_PARTS = [
+    ("brand", "Brand Communication", "Campaigns, design films and commercials for brands."),
+    ("lifestyle", "Fashion & Lifestyle", "Fashion films and lifestyle commercials, from home to wardrobe."),
+    ("b2b", "Customer Stories & B2B", "Product, healthcare and workplace films for companies and their customers."),
+    ("social", "Social Media", "Vertical and short-form content made for feeds."),
+    ("music", "Music Video", "Music videos."),
+]
+
+
+def branded_cat(f):
+    if f.get("cat"):
+        return f["cat"]
+    t = f["t"]
+    if t.startswith("ICA"):
+        return "social"
+    if t.startswith("Napoleon"):
+        return "music"
+    if t.startswith(("IKEA", "Fashion film", "La Manufacture")):
+        return "lifestyle"
+    if t.startswith(("Ascom", "Sunt Arbetsliv")):
+        return "b2b"
+    return "brand"
+
 
 DOC_PARTS = [
     ("doc", "Documentary Films", "Feature, broadcast and independent documentary."),
