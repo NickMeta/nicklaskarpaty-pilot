@@ -401,6 +401,15 @@ def genre_page(p, key):
     elif hero_id:
         feature = f'<div class="feature still"><img src="{img_src(hero_id, 1920)}" alt=""></div>'
     rest = playable[1:] + stills
+    if key == "doc":
+        # Två delar: rena dokumentärer och dokumentärt berättande för varumärken
+        parts = []
+        for i, (k, name, blurb) in enumerate(DOC_PARTS):
+            items = (playable[1:] if i == 0 else FILMS.get(k, []))
+            parts.append(f'<section class="doc-part" id="{k}" aria-labelledby="{k}-h"><div class="part-head"><h2 id="{k}-h">{B.e(name)}</h2><p>{B.e(blurb)}</p></div>'
+                         f'<div class="tiles">' + "".join(B.tile(f) for f in items) + "</div></section>")
+        tiles = '<div class="films">' + "".join(parts) + "</div>"
+        rest = []
     if rest:
         def still_tile(f):
             return (f'<div class="tile"><div class="frame"><img src="{B.src(f["img"])}" alt="Still from {B.e(f["t"])}" loading="lazy"></div>'

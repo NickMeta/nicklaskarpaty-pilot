@@ -56,8 +56,8 @@ def client_logos(items=None):
     for name, path in (items or CLIENTS):
         w, h = Image.open(os.path.join(ROOT, path)).size
         ratio = w / h
-        height = max(14, min(32, (900 / ratio) ** 0.5))
-        width = min(92, height * ratio)
+        height = max(12, min(27, (680 / ratio) ** 0.5))
+        width = min(80, height * ratio)
         height = width / ratio
         lis.append(f'<li><img class="lg cl" src="{asset(path)}" alt="{e(name)}" width="{round(width)}" height="{round(height)}" loading="lazy"></li>')
     return '<ul class="logos clients">' + "".join(lis) + "</ul>"
@@ -134,7 +134,7 @@ def header(current=""):
   <a class="brand" href="{url('/')}" aria-label="{NAME_FULL}, home"><img src="{asset('media/nk-logo.png')}" alt="{NAME_FULL}" width="704" height="299"></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Primary">
-    {a('Drama', '/drama-cinematography')}{a('Documentary', '/documentary-cinematography')}{a('Branded', '/branded-cinematography')}{a('VP', '/virtualproduction-cinematography')}{a('Blog', '/blog')}{a('About', '/#about')}{a('Contact', '/#contact', 'cta')}
+    {a('Drama', '/drama-cinematography')}{a('Documentary', '/documentary-cinematography')}{a('Branded', '/branded-cinematography')}{a('Blog', '/blog')}{a('About', '/#about')}{a('Contact', '/#contact', 'cta')}
   </nav>
 </div></header>"""
 
@@ -166,7 +166,7 @@ def footer():
 <footer><div class="wrap">
   <img src="{asset('media/nlc-symbol.png')}" alt="Nordic Light Cinematography" width="746" height="742" loading="lazy">
   <nav aria-label="Footer">
-    <a href="{url('/cinematography-process')}">Process</a><a href="{url('/blog')}">Blog</a><a href="{url('/downloads')}">CV &amp; downloads</a><a href="{url('/privacypolicy')}">Privacy</a><a href="{url('/termsandconditions')}">Terms</a>
+    <a href="{url('/cinematography-process')}">Process</a><a href="{url('/virtualproduction-cinematography')}">Virtual production</a><a href="{url('/content-ai')}">AI &amp; content</a><a href="{url('/blog')}">Blog</a><a href="{url('/downloads')}">CV &amp; downloads</a><a href="{url('/privacypolicy')}">Privacy</a><a href="{url('/termsandconditions')}">Terms</a>
   </nav>
   <span>© 2026 {NAME_FULL} · Nordic Light Cinematography AB</span>
 </div></footer>
@@ -210,6 +210,12 @@ def write(path, text):
 
 
 # ---------------------------------------------------------------- Startsida
+def home_films(key):
+    if key == "doc":
+        return FILMS["doc"][:2] + FILMS["bdoc"][:2]
+    return FILMS.get(key, [])[:HOME_COUNT.get(key, 6)]
+
+
 def home():
     title = "Nicklas Karpaty, FSF | Cinematographer & Director of Photography, Stockholm"
     desc = "Nicklas Karpaty, FSF is a director of photography for drama, documentary, commercials and virtual production. Stockholm & Gothenburg, working internationally."
@@ -222,7 +228,7 @@ def home():
   <div class="txt"><p class="label-sm">From the blog</p><h3>{e(VP_POST['title'])}</h3><p>An honest assessment of what an LED volume delivers on set, and where it doesn't fit.</p><span class="tlink">Read the article</span></div>
 </a>"""
         else:
-            right = '<div class="tiles">' + "".join(tile(f) for f in FILMS[g["key"]][:HOME_COUNT.get(g["key"], 6)]) + "</div>"
+            right = '<div class="tiles">' + "".join(tile(f) for f in home_films(g["key"])) + "</div>"
         blocks.append(f"""
 <section class="block" id="{g['key']}" aria-labelledby="{g['key']}-h"><div class="wrap grid">
   <div class="label"><h2 id="{g['key']}-h">{e(g['name'])}</h2><p>{e(g['blurb'])}</p><a class="tlink" href="{url(g['href'])}">More {e(g['name'].split(' &')[0].lower())}</a></div>
@@ -335,7 +341,8 @@ def drama():
   <div>
     <h2 id="craft-h">From sensor to screen</h2>
     <p>The look is decided before the camera rolls: lens, light, exposure and a show LUT built for the story. The grade finishes what was planned on set.</p>
-    <p class="note">Test image. Replaced with a real LOG frame and its final grade.</p>
+    <p>I always work with a professional colourist to develop a LUT that fits the film, so the image we see on set is the image we finish.</p>
+    <p class="note">Grade: Sebastian Guest, Terrassen Post, Stockholm. Test image, to be replaced with a real LOG frame and its final grade.</p>
   </div>
   <div class="wipe">
     <img src="{asset('media/grade-flat.jpg')}" alt="The frame as recorded in LOG, before grading" loading="lazy">
