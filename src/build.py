@@ -6,6 +6,7 @@ Kör:  python3 src/build.py            (testadressen på GitHub Pages)
 import html
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -207,7 +208,26 @@ def quotes_row():
 </div></section>"""
 
 
+LOCALMAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "localmap.json")))
+
+
+def localize(text):
+    """Byter bilder och filer som flyttats från Wix/Wikimedia mot våra egna kopior."""
+    def ld(m):
+        return re.sub(r'https://[^"\s]+', lambda u: abs_url(LOCALMAP[u[0]]) if u[0] in LOCALMAP else u[0], m[0])
+    text = re.sub(r'<script type="application/ld\+json">.*?</script>', ld, text, flags=re.S)
+    text = re.sub(r'(property="og:image" content=")([^"]+)',
+                  lambda m: m[1] + (abs_url(LOCALMAP[m[2]]) if m[2] in LOCALMAP else m[2]), text)
+    for u, p in LOCALMAP.items():
+        if u in text:
+            text = text.replace(u, asset(p))
+    for left in set(re.findall(r'https://(?:static\.wixstatic\.com|upload\.wikimedia\.org|www\.nicklaskarpaty\.com/_files)[^"\s]*', text)):
+        print("OBS, extern fil kvar:", left)
+    return text
+
+
 def write(path, text):
+    text = localize(text)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
