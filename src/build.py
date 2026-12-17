@@ -119,9 +119,7 @@ def head(title, desc, path, image, schema, og_type="website"):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="{asset('media/nlc-symbol.png')}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Montserrat:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{asset('assets/fonts.css')}">
   <link rel="stylesheet" href="{asset('assets/site.css')}">
   <script type="application/ld+json">
 {graph}
@@ -172,7 +170,7 @@ def footer():
 <footer><div class="wrap">
   <img src="{asset('media/nlc-symbol.png')}" alt="Nordic Light Cinematography" width="746" height="742" loading="lazy">
   <nav aria-label="Footer">
-    <a href="{url('/cinematography-process')}">Process</a><a href="{url('/virtualproduction-cinematography')}">Virtual production</a><a href="{url('/content-ai')}">AI &amp; content</a><a href="{url('/blog')}">Blog</a><a href="{url('/downloads')}">CV &amp; press kit</a><a href="{url('/privacypolicy')}">Privacy</a><a href="{url('/termsandconditions')}">Terms</a>
+    <a href="{url('/cinematography-process')}">Process</a><a href="{url('/virtualproduction-cinematography')}">Virtual production</a><a href="{url('/content-ai')}">AI &amp; previs</a><a href="{url('/blog')}">Blog</a><a href="{url('/downloads')}">CV &amp; Downloads</a><a href="{url('/privacypolicy')}">Privacy &amp; terms</a>
   </nav>
   <span>© 2026 {NAME_FULL} · Nordic Light Cinematography AB</span>
 </div></footer>
@@ -310,7 +308,7 @@ def home():
     <p>I've worked as a cinematographer for more than 20 years, across international drama, award-winning festival films and premium commercial work. I don't carry a fixed style from job to job. Each script tells me what the image needs to be.</p>
     <p>Directors tend to describe me as a steady hand with an open, experimental eye. Clear communication and structure on set, and room to try things. I'm rooted in traditional craft, and I use new tools where they earn their place, such as AI-driven previsualisation that lets us test ideas long before the camera rolls.</p>
     <p>I run Nordic Light Cinematography AB from Stockholm and work from Gothenburg as well, on productions in Sweden and abroad. I'm a member of FSF, the Swedish Society of Cinematographers.</p>
-    <div class="links"><a class="tlink" href="{url('/cinematography-process')}">My process</a><a class="tlink" href="{url('/downloads')}">CV &amp; press kit</a></div>
+    <div class="links"><a class="tlink" href="{url('/cinematography-process')}">My process</a><a class="tlink" href="{url('/downloads')}">CV &amp; Downloads</a></div>
   </div>
 </div></section>
 </main>
@@ -504,7 +502,7 @@ Contact: {EMAIL}, {PHONE}
 
 PLACEHOLDER_SLUG = "/post/your-title-what-s-your-blog-about"
 GENRE_PAGES = {"/documentary-cinematography": "doc", "/branded-cinematography": "branded", "/virtualproduction-cinematography": "vp"}
-TEXT_PAGES = ["/cinematography-process", "/content-ai", "/ai-branding-visuals", "/downloads", "/termsandconditions", "/privacypolicy"]
+TEXT_PAGES = ["/cinematography-process", "/content-ai", "/downloads", "/privacypolicy"]
 
 
 def slugify(t):
@@ -514,6 +512,7 @@ def slugify(t):
 
 def run():
     import pages as P
+    import subpages as S
     wix = P.load_all()
     renames = []
     if PLACEHOLDER_SLUG in wix:
@@ -532,15 +531,11 @@ def run():
     home(); drama(); vp_post()
     for path, key in GENRE_PAGES.items():
         if path in wix:
-            P.genre_page(wix[path], key)
+            S.vp(wix[path]) if key == "vp" else P.genre_page(wix[path], key)
     for path in TEXT_PAGES:
         if path not in wix:
             continue
-        if path == "/cinematography-process":
-            faq, sch = P.faq_html_and_schema()
-            P.text_page(wix[path], extra_html=faq, extra_schema=[sch])
-        else:
-            P.text_page(wix[path])
+        S.BUILDERS[path](wix[path])
     for p in posts:
         if p["path"] != vp_path:
             P.post_page(p)

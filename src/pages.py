@@ -331,6 +331,7 @@ def blog_index(posts):
     <header class="page-head"><h1>Blog</h1><p class="intro">Notes from set and prep: how I work, what I have learned, and what producers and directors ask me about.</p></header>
     <ul class="post-list">{''.join(cards)}</ul>
   </div>
+  <figure class="pullquote" style="margin:0"><div class="wrap"><blockquote>{B.e(QUOTES[1][0])}</blockquote><figcaption><b>{B.e(QUOTES[1][1])}</b>{B.e(QUOTES[1][2])}</figcaption></div></figure>
 </main>
 {B.footer()}"""
     B.write(path, body)
@@ -377,6 +378,20 @@ def faq_html_and_schema():
     html = f'<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>{items}</section>'
     schema = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     return html, schema
+
+
+def prose_and_quote(html, key):
+    """Brödtexten som på dramasidan (rubrik vänster, text höger), och sidans citat separat."""
+    html = re.sub(r"<blockquote>.*?</blockquote>", "", html, flags=re.S)
+    parts = re.split(r"<h[23]>(.*?)</h[23]>", html)
+    lead, secs = parts[0].strip(), list(zip(parts[1::2], parts[2::2]))
+    if lead:
+        secs.insert(0, ("", lead))
+    out = "".join(f'<section><h2>{h}</h2><div class="body">{t.strip()}</div></section>' for h, t in secs)
+    q = {"doc": QUOTES[2], "branded": ("A visionary creative partner with a rare gift for translating script subtext into compelling visual storytelling. Focused and fast. Loaded with great creative ideas, both in big and small productions.", "Patrik Dufwa", "Brand Producer")}[key]
+    return (f'<div class="prose"><div class="wrap">{out}</div></div>'
+            f'<figure class="pullquote" style="margin:0"><div class="wrap"><blockquote>{B.e(q[0])}</blockquote>'
+            f'<figcaption><b>{B.e(q[1])}</b>{B.e(q[2])}</figcaption></div></figure>')
 
 
 # ---------------------------------------------------------------- Genresidor (dokumentär, branded, VP)
@@ -447,7 +462,7 @@ def genre_page(p, key):
               {"@type": "WebPage", "@id": B.SITE + path, "url": B.SITE + path, "name": title, "description": desc,
                "about": {"@id": B.SITE + path + "#service"}, "inLanguage": "en"},
               B.crumbs_schema([("Home", "/"), (g["name"], path)])]
-    others = "".join(f'<li><a href="{B.url(x["href"])}">{B.e(x["name"])}</a></li>' for x in GENRES if x["key"] != key)
+    others = "".join(f'<li><a href="{B.url(x["href"])}">{B.e(x["name"])}</a></li>' for x in GENRES if x["key"] != key and not (key == "doc" and x["key"] == "vp"))
     og = B.abs_url(LOCAL_IMG[hero_id]) if hero_id in LOCAL_IMG else (wix_img(hero_id, 1600) if hero_id else B.abs_url(VP_POST["img"]))
     body = f"""{B.head(title, desc, path, og, schema)}
 <body class="page">{B.header(path)}
@@ -458,9 +473,7 @@ def genre_page(p, key):
     {feature}
     {tiles}
   </div>
-  <article class="article textpage"><div class="wrap"><div class="body">
-{render_blocks(blocks, skip_texts=[intro_text])}
-  </div></div></article>
+  {prose_and_quote(render_blocks(blocks, skip_texts=[intro_text]), key)}
   {extra}
   <section class="cta-band" aria-labelledby="cta-h"><div class="wrap">
     <h2 id="cta-h">Planning a {B.e(g['name'].split(' &')[0].lower())} project?</h2>

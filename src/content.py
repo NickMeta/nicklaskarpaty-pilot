@@ -459,4 +459,6 @@ FAQ = [
 REDIRECTS = [
     ("/projects", "/cinematography-process"),
     ("/copy-of-terms-and-conditions", "/privacypolicy"),
+    ("/termsandconditions", "/privacypolicy#terms"),
+    ("/ai-branding-visuals", "/content-ai"),
 ]

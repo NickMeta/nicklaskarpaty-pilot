@@ -38,7 +38,7 @@
     var p = b.getAttribute('data-play').split(':'), src = p[0] === 'bunny'
       ? 'https://iframe.mediadelivery.net/embed/836696/' + p[1] + '?autoplay=true&preload=true&responsive=true'
       : p[0] === 'vimeo'
-      ? 'https://player.vimeo.com/video/' + p[1] + '?autoplay=1&title=0&byline=0&portrait=0'
+      ? 'https://player.vimeo.com/video/' + p[1] + '?autoplay=1&dnt=1&title=0&byline=0&portrait=0'
       : 'https://www.youtube-nocookie.com/embed/' + p[1] + '?autoplay=1&rel=0';
     var f = document.createElement('iframe');
     f.src = src; f.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = b.getAttribute('data-title') || 'Video';
