@@ -62,6 +62,7 @@ FILMS = {'drama': [{'t': 'Showreel',
             'p': 'bunny',
             'id': '3959d7c4-799f-4751-9787-095d3dad7bc4',
             'img': 'https://vz-4fa8cbe4-d2f.b-cdn.net/3959d7c4-799f-4751-9787-095d3dad7bc4/thumbnail_28ffb43c.jpg'},
+           {'t': 'Slave Queen', 's': 'Short film', 'p': 'bunny', 'id': None, 'img': 'media/img/slave-queen.jpg'},
            {'t': 'Golden Disc',
             's': 'Short film',
             'p': 'bunny',
@@ -353,6 +354,10 @@ FILMS = {'drama': [{'t': 'Showreel',
               'id': 'e0a1655c-81a1-4c84-93d8-e9b3c14a3f38',
               'img': 'https://vz-4fa8cbe4-d2f.b-cdn.net/e0a1655c-81a1-4c84-93d8-e9b3c14a3f38/thumbnail_0b3bc9eb.jpg',
               'cat': 'social'}]}
+# Filmer utan video-ID (väntar på uppladdning) visas inte än.
+for _k in FILMS:
+    FILMS[_k] = [f for f in FILMS[_k] if f.get('id')]
+
 # Antal filmer per genre på startsidan. Documentary visar två av varje del.
 HOME_COUNT = {"drama": 6, "branded": 6}
 
