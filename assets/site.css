@@ -316,3 +316,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
 /* Showreel: hel 16:9-bild utan beskärning, svartvit tills man hovrar som de andra */
 .feature.r169 { aspect-ratio: 16/9; }
 .feature.r169 img, .frame.r169 img { object-fit: contain; background: #000; }
+
+/* Lugnare textstorlek på dator. Mobilen behåller storlekarna ovan. */
+@media (min-width: 861px) {
+  .article p, .article li { font-size: 16px; line-height: 1.7; }
+  .article h2 { font-size: 24px; }
+  .article h3 { font-size: 20px; }
+  .article blockquote { font-size: 20px; }
+  .prose p { font-size: 16px; }
+  .prose h2 { font-size: 24px; }
+}

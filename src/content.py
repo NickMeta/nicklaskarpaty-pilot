@@ -430,7 +430,7 @@ CLIENTS = [(n, "media/logos/top/" + f + ".png") for n, f in [
 # Hela kundlistan från Wix-sidan, till branded-sidan. Utklippta ur skärmdumpen, byts mot riktiga loggfiler.
 ALL_CLIENTS = [(n, "media/logos/" + f + ".png") for n, f in [
     ("Google", "google"), ("Liseberg", "liseberg"), ("Polestar", "polestar"), ("Ascom", "ascom"),
-    ("IKEA", "ikea"), ("Pinchos", "pinchos"), ("Spotify", "spotify"), ("BBC", "bbc"),
+    ("IKEA", "ikea"), ("Pinchos", "pinchos"), ("Spotify", "spotify"), ("Ardian", "ardian"),
     ("ICA", "ica"), ("AstraZeneca", "astrazeneca"), ("Zeekr", "zeekr"), ("Lynk & Co", "lynk-co"),
     ("Android", "android"), ("JM", "jm"), ("Mat.se", "mat-se"), ("Einride", "einride"),
     ("H&M", "hm"), ("Uniqlo", "uniqlo"), ("Apoteket", "apoteket"), ("Klarna", "klarna"),
