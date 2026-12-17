@@ -37,6 +37,11 @@ def url(path):
 
 
 def asset(p):
+    # Versionsnummer efter filnamnet så att webbläsaren hämtar nya filer direkt
+    f = os.path.join(ROOT, p)
+    if os.path.isfile(f):
+        import hashlib
+        return BASE + "/" + p + "?v=" + hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
     return BASE + "/" + p
 
 
