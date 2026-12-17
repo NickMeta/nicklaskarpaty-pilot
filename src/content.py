@@ -363,11 +363,11 @@ HOME_COUNT = {"drama": 6, "branded": 6}
 
 # Branded delas i kategorier. Nyckel = filmens id, värde = kategori.
 BRANDED_PARTS = [
-    ("brand", "Brand Communication", "Campaigns, design films and commercials for brands."),
-    ("lifestyle", "Fashion & Lifestyle", "Fashion films and lifestyle commercials, from home to wardrobe."),
-    ("b2b", "Customer Stories & B2B", "Product, healthcare and workplace films for companies and their customers."),
-    ("social", "Social Media", "Vertical and short-form content made for feeds."),
-    ("music", "Music Video", "Music videos."),
+    ("brand", "Brand Communication", "Campaigns, commercials and design films where every frame has to feel like the brand. I build the look around its identity and the story it wants to tell, from the hero film to the cutdowns."),
+    ("lifestyle", "Fashion & Lifestyle", "Stories about how a garment, a room or a way of living feels. I know how to hold the brand's visual language while delivering for campaign, e-commerce and social in the same production."),
+    ("b2b", "Customer Stories & B2B", "Films that make a product or a service understandable through the people who use it. I work discreetly in offices, factories and clinical settings and keep the image true to the company behind it."),
+    ("social", "Social Media", "Short stories built to catch attention in the first seconds, often without sound. I frame for 9:16, 4:5 and 1:1 from the start, so the brand looks right on every platform."),
+    ("music", "Music Video", "Visual storytelling led by the music, the artist and the rhythm of the edit. A format with room to push light, lens and movement further while staying true to the artist's identity."),
 ]
 
 
@@ -387,8 +387,8 @@ def branded_cat(f):
 
 
 DOC_PARTS = [
-    ("doc", "Documentary Films", "Feature, broadcast and independent documentary."),
-    ("bdoc", "Branded Documentary", "Real people and real stories for brands and organisations. Interviews, customer cases, B2B and observational films."),
+    ("doc", "Documentary Films", "Feature, broadcast and independent documentaries, where the story unfolds in front of the camera and rarely happens twice. I work close to people, often with a small crew, and shoot with the edit in mind."),
+    ("bdoc", "Branded Documentary", "Real people telling a story that also belongs to a brand or an organisation. I combine a documentary eye with brand awareness, across interviews, customer cases, B2B and observational films."),
 ]
 
 GENRES = [
@@ -447,7 +447,7 @@ GEAR = [
 
 # FAQ från /projects på Wix-sidan (flyttas till /cinematography-process). Texten är oförändrad.
 FAQ = [
-    ("What is the role of a Director of Photography (DoP) in pre-production?", "In pre-production, a DoP collaborates with the director to analyze the script, break down visual storytelling elements, and plan the visual look of the film."),
+    ("What is the role of a Director of Photography (DoP) in pre-production?", "In pre-production, a DoP collaborates with the director to analyse the script, break down visual storytelling elements, and plan the visual look of the film."),
     ("How does script analysis contribute to visual storytelling?", "Script analysis helps translate written words into visual concepts, determining camera angles, lighting, and composition for each scene."),
     ("Why is collaboration with the art director crucial in pre-production?", "Collaborating with the art director ensures sets, props, and set decoration align with the visual narrative, enhancing the overall storytelling."),
     ("What is the significance of location recce in the pre-production phase?", "Location recce involves identifying ideal settings that align with the director's vision, contributing to the visual cohesion of the film."),
@@ -456,8 +456,8 @@ FAQ = [
     ("How does a DoP collaborate with the camera crew during pre-production?", "A DoP collaborates closely with the camera crew, discussing specific needs such as camera equipment and grip for unique setups."),
     ("What key responsibilities does a DoP handle on set during production?", "On set, a DoP oversees lighting, camera work, and ensures the director's vision is translated into visuals that convey the story's emotions and themes."),
     ("How can a DoP prevent expensive mistakes during production?", "With years of experience, a DoP can spot and address potential issues early, saving time, money, and ensuring a smoother production process."),
-    ("What role does a DoP play in post-production?", "In post-production, a DoP contributes to the color grading process, shaping the film's visual narrative through fine-tuning colors, moods, and atmospheres."),
-    ("How does a DoP collaborate with visual effects (SFX) teams in post-production?", "A DoP collaborates with SFX teams to enhance scenes or add surreal elements, extending their influence into the realm of visual effects."),
+    ("What role does a DoP play in post-production?", "In post-production, a DoP contributes to the colour grading process, shaping the film's visual narrative through fine-tuning colours, moods, and atmospheres."),
+    ("How does a DoP collaborate with visual effects (VFX) teams in post-production?", "A DoP collaborates with VFX teams to enhance scenes or add surreal elements, extending their influence into the realm of visual effects."),
     ("How does a DoP collaborate with the entire team during production?", "A DoP is not just the visionary behind the lens but also the immediate point of contact for the entire team, ensuring effective communication and seamless collaboration."),
 ]
 
