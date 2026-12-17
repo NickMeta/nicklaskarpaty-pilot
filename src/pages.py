@@ -395,7 +395,7 @@ def genre_page(p, key):
     feature = tiles = extra = ""
     if playable:
         f = playable[0]
-        feature = (f'<button class="feature" type="button" data-play="{f["p"]}:{f["id"]}" data-title="{B.e(f["t"])} · {B.e(f["s"])}">'
+        feature = (f'<button class="feature{" r169" if f.get("r169") else ""}" type="button" data-play="{f["p"]}:{f["id"]}" data-title="{B.e(f["t"])} · {B.e(f["s"])}">'
                    f'<img src="{B.src(f["img"])}" alt="Still from {B.e(f["t"])}"><span class="cap"><span><b>{B.e(f["t"])}</b>'
                    f'<small>{B.e(f["s"])}</small></span><span class="pill">{B.PLAY}Play</span></span></button>')
     elif hero_id:

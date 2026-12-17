@@ -47,7 +47,7 @@ def bunny(t, s, vid, thumb):
 
 FILMS = {
     "drama": [
-        bunny("Showreel", "Nicklas Karpaty, FSF", "9f414360-d257-4ccb-8c5b-b00e6a469b9d", "thumbnail_32b6c667.jpg"),
+        dict(bunny("Showreel", "Nicklas Karpaty, FSF", "9f414360-d257-4ccb-8c5b-b00e6a469b9d", "thumbnail_32b6c667.jpg"), img="media/img/showreel-thumb.jpg", r169=True),
         bunny("Black Lake S2", "Drama series", "3959d7c4-799f-4751-9787-095d3dad7bc4", "thumbnail_28ffb43c.jpg"),
         bunny("Golden Disc", "Short film", "2158aa50-16e4-491c-8f6d-24a3eb4915ef", "thumbnail_bd796f7b.jpg"),
         bunny("Call of Cthulhu: Studier av mörket", "Trailer", "e18f68b3-7b8a-4789-a82a-7f26ff55d21b", "thumbnail_e9318c67.jpg"),
@@ -59,6 +59,7 @@ FILMS = {
         {"t": "Fallet Hagamannen", "s": "Drama documentary, trailer", "p": "youtube", "id": "94LsxfBBANs", "img": f"https://i.ytimg.com/vi/94LsxfBBANs/maxresdefault.jpg"},
     ],
     "doc": [
+        dict(bunny("Bangla Dreams", "Feature documentary", "04c57ec4-3823-4386-b726-d87cea76df1b", "thumbnail.jpg"), img="media/img/bangla-dreams.jpg"),
         {"t": "The Queen and I", "s": "Feature documentary, trailer", "p": "youtube", "id": "BLQ9DbhnIRQ", "img": f"https://i.ytimg.com/vi/BLQ9DbhnIRQ/hqdefault.jpg"},
         {"t": "Never Give Up Son", "s": "Documentary, trailer", "p": "youtube", "id": "LIP5n66ZJHk", "img": f"https://i.ytimg.com/vi/LIP5n66ZJHk/maxresdefault.jpg"},
         {"t": "The Man Behind the Throne", "s": "Feature documentary, trailer", "p": "youtube", "id": "oE5xa_0Wr7E", "img": f"https://i.ytimg.com/vi/oE5xa_0Wr7E/maxresdefault.jpg"},

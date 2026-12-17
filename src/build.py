@@ -184,7 +184,8 @@ def tile(f, big=False):
     else:
         open_ = f'<button class="tile" type="button" data-play="{f["p"]}:{f["id"]}" data-title="{title} · {e(f["s"])}">'
         close, act = "</button>", "&#9654; PLAY"
-    return (f'{open_}<div class="frame"><img src="{src(f["img"])}" alt="Still from {title}" loading="lazy">'
+    fr = ' r169' if f.get("r169") else ''
+    return (f'{open_}<div class="frame{fr}"><img src="{src(f["img"])}" alt="Still from {title}" loading="lazy">'
             f'<span class="act">{act}</span></div><div class="meta">{title}<small>{e(f["s"])}</small></div>{close}')
 
 
@@ -328,7 +329,7 @@ def drama():
       <h1>Drama &amp; Fiction Cinematography</h1>
       <p class="intro">Every script asks for its own visual language. My job is to find it, and to make sure the image serves the emotional core of the story.</p>
     </header>
-    <button class="feature" type="button" data-play="{first['p']}:{first['id']}" data-title="{e(first['t'])} · {e(first['s'])}">
+    <button class="feature{' r169' if first.get('r169') else ''}" type="button" data-play="{first['p']}:{first['id']}" data-title="{e(first['t'])} · {e(first['s'])}">
       <img src="{src(first['img'])}" alt="Still from {e(first['t'])}">
       <span class="cap"><span><b>{e(first['t'])}</b><small>{e(first['s'])}</small></span><span class="pill">{PLAY}Play scene</span></span>
     </button>
