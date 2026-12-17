@@ -480,7 +480,7 @@ def redirect_files(pages):
         for old, new in rules:
             fh.write(f"{old}  {new}  301\n")
         # Gamla PDF-adressen på Wix (CV)
-        fh.write("/_files/ugd/f828c5_3c3f0ec01c2c4bd4bee151167dc82887.pdf  /media/files/Nicklas-Karpaty-FSF-CV.pdf  301\n")
+        fh.write("/_files/ugd/f828c5_3c3f0ec01c2c4bd4bee151167dc82887.pdf  /downloads  301\n")
     for old, new in rules:
         target = B.url(new)
         B.write(old, f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">

@@ -172,7 +172,7 @@ def footer():
 <footer><div class="wrap">
   <img src="{asset('media/nlc-symbol.png')}" alt="Nordic Light Cinematography" width="746" height="742" loading="lazy">
   <nav aria-label="Footer">
-    <a href="{url('/cinematography-process')}">Process</a><a href="{url('/virtualproduction-cinematography')}">Virtual production</a><a href="{url('/content-ai')}">AI &amp; content</a><a href="{url('/blog')}">Blog</a><a href="{url('/downloads')}">CV &amp; downloads</a><a href="{url('/privacypolicy')}">Privacy</a><a href="{url('/termsandconditions')}">Terms</a>
+    <a href="{url('/cinematography-process')}">Process</a><a href="{url('/virtualproduction-cinematography')}">Virtual production</a><a href="{url('/content-ai')}">AI &amp; content</a><a href="{url('/blog')}">Blog</a><a href="{url('/downloads')}">CV &amp; press kit</a><a href="{url('/privacypolicy')}">Privacy</a><a href="{url('/termsandconditions')}">Terms</a>
   </nav>
   <span>© 2026 {NAME_FULL} · Nordic Light Cinematography AB</span>
 </div></footer>
@@ -310,7 +310,7 @@ def home():
     <p>I've worked as a cinematographer for more than 20 years, across international drama, award-winning festival films and premium commercial work. I don't carry a fixed style from job to job. Each script tells me what the image needs to be.</p>
     <p>Directors tend to describe me as a steady hand with an open, experimental eye. Clear communication and structure on set, and room to try things. I'm rooted in traditional craft, and I use new tools where they earn their place, such as AI-driven previsualisation that lets us test ideas long before the camera rolls.</p>
     <p>I run Nordic Light Cinematography AB from Stockholm and work from Gothenburg as well, on productions in Sweden and abroad. I'm a member of FSF, the Swedish Society of Cinematographers.</p>
-    <div class="links"><a class="tlink" href="{url('/cinematography-process')}">My process</a><a class="tlink" href="{url('/downloads')}">CV &amp; downloads</a></div>
+    <div class="links"><a class="tlink" href="{url('/cinematography-process')}">My process</a><a class="tlink" href="{url('/downloads')}">CV &amp; press kit</a></div>
   </div>
 </div></section>
 </main>

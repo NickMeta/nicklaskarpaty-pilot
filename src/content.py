@@ -184,7 +184,7 @@ FILMS = {'drama': [{'t': 'Showreel',
               'img': 'https://vz-4fa8cbe4-d2f.b-cdn.net/ce3d793a-bda3-407e-acf7-25b566f51ca3/thumbnail_5143b92e.jpg',
               'cat': 'brand'},
              {'t': 'Uppsala, Tourism', 's': 'Place branding', 'p': 'youtube', 'id': 'ojyesPuqPIQ', 'img': 'media/img/yt/ojyesPuqPIQ.jpg', 'cat': 'brand'},
-             {'t': 'Mat.se, Anywhere', 's': 'Commercial', 'p': 'youtube', 'id': '_Bx2L2DiFa8', 'img': 'media/img/yt/_Bx2L2DiFa8.jpg', 'cat': 'brand'},
+             {'t': 'Mat.se, Anywhere', 's': 'Commercial', 'p': 'youtube', 'id': '_Bx2L2DiFa8', 'img': 'media/img/yt/mat-se-anywhere.jpg', 'cat': 'brand'},
              {'t': 'LG, Best experienced in the dark',
               's': 'Commercial',
               'p': 'youtube',
@@ -445,20 +445,14 @@ GEAR = [
     ("Canon Cinema EOS", "media/logos/canon-cinema-eos.png", 46, "mono"),
 ]
 
-# FAQ från /projects på Wix-sidan (flyttas till /cinematography-process). Texten är oförändrad.
+# FAQ på /cinematography-process. Omskriven 2026-12-17 i jag-form.
 FAQ = [
-    ("What is the role of a Director of Photography (DoP) in pre-production?", "In pre-production, a DoP collaborates with the director to analyse the script, break down visual storytelling elements, and plan the visual look of the film."),
-    ("How does script analysis contribute to visual storytelling?", "Script analysis helps translate written words into visual concepts, determining camera angles, lighting, and composition for each scene."),
-    ("Why is collaboration with the art director crucial in pre-production?", "Collaborating with the art director ensures sets, props, and set decoration align with the visual narrative, enhancing the overall storytelling."),
-    ("What is the significance of location recce in the pre-production phase?", "Location recce involves identifying ideal settings that align with the director's vision, contributing to the visual cohesion of the film."),
-    ("How do test shoots and technical reconnaissance contribute to pre-production?", "Test shoots and technical reconnaissance fine-tune camera and lighting techniques, ensuring every detail aligns with the script's visual requirements."),
-    ("What value does a DoP bring to a film production?", "A skilled DoP adds value by bringing the project vision to life with technical expertise, reducing risk, and ensuring a smooth production process."),
-    ("How does a DoP collaborate with the camera crew during pre-production?", "A DoP collaborates closely with the camera crew, discussing specific needs such as camera equipment and grip for unique setups."),
-    ("What key responsibilities does a DoP handle on set during production?", "On set, a DoP oversees lighting, camera work, and ensures the director's vision is translated into visuals that convey the story's emotions and themes."),
-    ("How can a DoP prevent expensive mistakes during production?", "With years of experience, a DoP can spot and address potential issues early, saving time, money, and ensuring a smoother production process."),
-    ("What role does a DoP play in post-production?", "In post-production, a DoP contributes to the colour grading process, shaping the film's visual narrative through fine-tuning colours, moods, and atmospheres."),
-    ("How does a DoP collaborate with visual effects (VFX) teams in post-production?", "A DoP collaborates with VFX teams to enhance scenes or add surreal elements, extending their influence into the realm of visual effects."),
-    ("How does a DoP collaborate with the entire team during production?", "A DoP is not just the visionary behind the lens but also the immediate point of contact for the entire team, ensuring effective communication and seamless collaboration."),
+    ("How do you start on a new project?", "With the script or the brief, and a conversation with the director. I want to know what the story is really about before I talk about cameras or lenses. Once we agree on that, most of the visual decisions start to follow."),
+    ("Do you have a particular style?", "I don't bring a fixed look from job to job. A gritty series, an intimate documentary and a campaign for a car need different answers. What stays the same is that light, lens and movement have to serve the story."),
+    ("How do you prepare for a shoot?", "I want the big decisions made in prep, where they are cheap. That means recces, tests where they are needed and often AI-driven previsualisation, so the director, the producer and I can look at the same images and agree before the shooting day."),
+    ("What are you like to work with on set?", "Calm, clear and prepared. I run camera, grip and light so that the director can stay with the performance. I'm happy to try things, and I'll say early if an idea is going to cost more time than it gives."),
+    ("How do you work with producers and budgets?", "I treat the budget as part of the creative brief. I'll tell you where I think the money will show on screen and where we can save, and I plan the days so that we get what the film needs without surprises."),
+    ("Are you involved in the grade?", "Yes. The look is decided before we shoot, and I work with a professional colourist to develop a LUT that fits the film. I follow it through to the grade, so that the finished image is the one we planned."),
 ]
 
 # Omdirigeringar (301) från gamla Wix-adresser. Fylls på när platshållarinlägget får ny adress.
