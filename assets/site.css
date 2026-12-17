@@ -326,3 +326,29 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
   .prose p { font-size: 16px; }
   .prose h2 { font-size: 24px; }
 }
+@media (min-width: 861px) {
+  body { font-size: 16px; }
+  .page-head h1 { font-size: clamp(30px, 3.6vw, 48px); }
+  .page-head .intro { font-size: 19px; line-height: 1.5; max-width: 58ch; margin-top: 18px; }
+  .article-head h1 { font-size: clamp(30px, 3.4vw, 44px); }
+  .article-head .dek { font-size: 19px; }
+  .block h2, .craft h2, .about h2, .contact h2 { font-size: clamp(26px, 2.5vw, 32px); }
+  .about .lead { font-size: 22px; }
+  .about p, .craft p, .block .label p, .cta-band p, .part-head p, .faq p { font-size: 16px; }
+  .faq summary { font-size: 17px; }
+  .pullquote blockquote { font-size: clamp(22px, 2vw, 26px); max-width: 44ch; }
+  .qbox blockquote { font-size: 22px; }
+  .cta-band h2 { font-size: clamp(24px, 2.2vw, 28px); }
+  .cta-band .row a { font-size: 20px; }
+  .part-head h2 { font-size: 22px; }
+}
+
+/* Bloggindex: små kort, fyra i bredd på dator. */
+.post-list { grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 600px) { .post-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .post-list { grid-template-columns: repeat(4, 1fr); } }
+.post-list li { display: grid; min-width: 0; }
+.post-list .postcard { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.post-list .postcard .txt { padding: 14px; gap: 8px; justify-content: flex-start; }
+.post-list .postcard h2 { font-size: 16px; line-height: 1.3; }
+.post-list .postcard .txt > p:not(.label-sm) { font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
