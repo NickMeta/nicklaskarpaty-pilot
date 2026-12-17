@@ -389,3 +389,5 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
 .prose .body .gallery img, .prose .body figure img { display: block; width: 100%; height: auto; }
 .prose .body figure { margin: 24px 0; max-width: 560px; }
 @media (min-width: 700px) { .other ul:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); } }
+.prose .body figure.wide { max-width: 680px; }
+.prose .body figure.wide img { aspect-ratio: 16 / 9; object-fit: cover; }
