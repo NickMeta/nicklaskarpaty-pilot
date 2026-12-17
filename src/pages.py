@@ -391,6 +391,10 @@ def genre_page(p, key):
     # Spelbara filmer först, sedan stillbilder från filmer som bara finns på Wix
     films = FILMS.get(key, [])
     playable = [f for f in films if f["p"] != "link"]
+    if key == "branded":
+        firstcat = [f for f in playable if branded_cat(f) == BRANDED_PARTS[0][0]]
+        if firstcat:
+            playable = [firstcat[0]] + [f for f in playable if f is not firstcat[0]]
     stills = [f for f in films if f["p"] == "link"]
     feature = tiles = extra = ""
     if playable:

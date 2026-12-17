@@ -219,6 +219,14 @@ def write(path, text):
 def home_films(key):
     if key == "doc":
         return FILMS["doc"][:2] + FILMS["bdoc"][:2]
+    if key == "branded":
+        # Startsidan: etta i varje kategori, och tvåan i den första kategorin
+        by = {k: [f for f in FILMS["branded"] if branded_cat(f) == k] for k, _, _ in BRANDED_PARTS}
+        first = BRANDED_PARTS[0][0]
+        out = [by[k][0] for k, _, _ in BRANDED_PARTS if by[k]]
+        if len(by[first]) > 1:
+            out.insert(1, by[first][1])
+        return out[:6]
     return FILMS.get(key, [])[:HOME_COUNT.get(key, 6)]
 
 
