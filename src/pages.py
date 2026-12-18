@@ -395,7 +395,7 @@ def prose_and_quote(html, key):
     if key == "doc":
         # En 16:9-bild under varje textsegment. Bilder i andra format visas inte.
         secs = [(h, re.sub(r'<div class="gallery">.*?</div>|<figure>.*?</figure>', "", t, flags=re.S).strip()) for h, t in secs]
-        secs = [(h, t + (f'<figure class="wide"><img src="{B.asset(DOC_STILLS[i])}" alt="Documentary cinematography by Nicklas Karpaty, FSF" loading="lazy"></figure>' if i < len(DOC_STILLS) else ""))
+        secs = [(h, t + (f'<div class="stills"><div class="still"><img src="{B.asset(DOC_STILLS[i])}" alt="Documentary cinematography by Nicklas Karpaty, FSF" loading="lazy"></div></div>' if i < len(DOC_STILLS) else ""))
                 for i, (h, t) in enumerate(secs)]
     out = "".join(f'<section><h2>{h}</h2><div class="body">{t.strip()}</div></section>' for h, t in secs)
     q = {"doc": QUOTES[2], "branded": ("A visionary creative partner with a rare gift for translating script subtext into compelling visual storytelling. Focused and fast. Loaded with great creative ideas, both in big and small productions.", "Patrik Dufwa", "Brand Producer")}[key]

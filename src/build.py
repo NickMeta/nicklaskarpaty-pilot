@@ -5,6 +5,7 @@ Kör:  python3 src/build.py            (testadressen på GitHub Pages)
 """
 import html
 import json
+import stills
 import os
 import re
 import sys
@@ -224,8 +225,13 @@ def localize(text):
     return text
 
 
+STRICT_STILLS = {"/documentary-cinematography", "/branded-cinematography"}
+
+
 def write(path, text):
     text = localize(text)
+    if path != "/":
+        text = stills.stillify(text, BASE, path in STRICT_STILLS)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
@@ -286,7 +292,6 @@ def home():
     <p class="role">Cinematographer · Director of Photography</p>
     <h1>Nicklas Karpaty<span class="fsf">, FSF</span></h1>
     <p class="where">{LOCATION}</p>
-    <button class="reel" type="button" data-play="{SHOWREEL['p']}:{SHOWREEL['id']}" data-title="Showreel · {NAME_FULL}">{PLAY}Play showreel</button>
   </div></div>
   <button class="gtoggle" id="gt" type="button" aria-pressed="true">Frame guide: on</button>
 </section>

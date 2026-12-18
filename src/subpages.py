@@ -8,6 +8,7 @@ import os
 import re
 
 import build as B
+import stills as ST
 import pages as P
 from content import *  # noqa: F401,F403
 
@@ -20,8 +21,7 @@ def pic(stem, alt=""):
 
 
 def img(path, alt="", cls=""):
-    c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="{B.asset(path)}" alt="{B.e(alt)}" loading="lazy">'
+    return (path, alt)
 
 
 def p(*texts):
@@ -47,13 +47,13 @@ def cta(heading, text="Tell me about the project and I'll tell you how I would a
   </div></section>"""
 
 
-def split_page(path, h1, crumb, title, desc, intro, rows, after="", og=None, extra_schema=None):
+def split_page(path, h1, crumb, title, desc, intro, rows, after="", og=None, extra_schema=None, strict=False):
     """rows: lista med (rubrik-html, text-html, lista med bild-html)."""
     out = []
     for head, text, media in rows:
-        cls = "smedia" + (" one" if len(media) == 1 else "")
+        items = [(B.asset(m[0]), B.e(m[1]), os.path.join(B.ROOT, m[0])) for m in media]
         out.append(f'<section class="srow"><div class="stext"><h2>{head}</h2>{text}</div>'
-                   f'<div class="{cls}">{"".join(media)}</div></section>')
+                   f'<div class="smedia">{ST.cells(items, strict)}</div></section>')
     schema = [B.person_schema(), B.org_schema(),
               {"@type": "WebPage", "@id": B.SITE + path, "url": B.SITE + path, "name": title, "description": desc, "inLanguage": "en"},
               B.crumbs_schema([("Home", "/"), (crumb, path)])] + (extra_schema or [])
@@ -102,16 +102,16 @@ def process(page):
     x = lambda i: B.e(b[i]["x"], quote=False)
     a = "Cinematography by Nicklas Karpaty, FSF"
     rows = [
-        ("1. Narrative drama: the visual subtext", p(x(5), x(6)), [pic("d39050", a), pic("3f5cc2", a)]),
-        ("2. Commercial &amp; branding: aesthetic precision", p(x(8), x(9)), [pic("6418e8", a), pic("b23306", a)]),
-        ("3. Documentary: the art of observation", p(x(11), x(12)), [pic("fd204e", a), pic("44d8fd", a)]),
+        ("1. Narrative drama: the visual subtext", p(x(5), x(6)), [pic("d39050", a)]),
+        ("2. Commercial &amp; branding: aesthetic precision", p(x(8), x(9)), [pic("85b63d", a), pic("986482", a)]),
+        ("3. Documentary: the art of observation", p(x(11), x(12)), [img("media/img/doc-04.jpg", a), img("media/img/doc-03.jpg", a)]),
         ("4. AI-driven previsualisation", p(x(14), x(23), f'<a class="tlink" href="{B.url("/content-ai")}">More about AI and previs</a>'), [pic("6e43e5", a), pic("bc038e", "AI previs frame by Nicklas Karpaty"), pic("0903d4", "AI previs frame by Nicklas Karpaty")]),
     ]
     faq, sch = P.faq_html_and_schema()
     q = QUOTES[0]
     after = f'<div class="split faqwrap"><div class="wrap">{faq}</div></div>' + quote(*q) + cta("Planning a project?")
     split_page(page["path"], "Cinematography process", "Process", page["title"], page["desc"], b[3]["x"], rows, after,
-               extra_schema=[sch])
+               extra_schema=[sch], strict=True)
 
 
 def ai(page):
@@ -124,11 +124,11 @@ def ai(page):
         ("Storyboarding &amp; visual development",
          p("From script or treatment I develop storyboards, mood frames and pitch material: how a sequence cuts together, what the world looks like and how the light changes through the story.",
            "Useful for financing and pitching, and then again as a shared reference for the whole crew."),
-         [pic("447374", a), pic("ddc6cc", a), '<div class="trio">' + pic("494d35", "Concept poster by Nicklas Karpaty") + pic("c02149", "Concept poster by Nicklas Karpaty") + pic("55f97b", "Concept poster by Nicklas Karpaty") + "</div>"]),
+         [pic("447374", a), pic("ddc6cc", a), pic("494d35", "Concept poster by Nicklas Karpaty"), pic("c02149", "Concept poster by Nicklas Karpaty"), pic("55f97b", "Concept poster by Nicklas Karpaty")]),
         ("ShotWizard",
          p("I am developing ShotWizard, an app for planning and previsualising a shoot. It breaks a script down into camera setups, helps solve the scene with set and blocking, and draws the lighting plan for the gaffer and the crew.",
            "It comes out of the questions I answer in prep on every job: where is the camera, where are the actors, where is the light, and how many setups is this day really?"),
-         [img("media/img/shotwizard-lighting.png", "ShotWizard app: lighting plan with fixtures, beams, shot list and colour temperature", "app")]),
+         [img("media/img/shotwizard-lighting.png", "ShotWizard app: lighting plan with fixtures, beams, shot list and colour temperature")]),
         ("Virtual production",
          p("When a script calls for an LED volume, previs and production start to merge. I help evaluate whether VP is the right call, and plan the light so that foreground and wall read as one image.",
            f'<a class="tlink" href="{B.url("/virtualproduction-cinematography")}">More about virtual production</a>'),
