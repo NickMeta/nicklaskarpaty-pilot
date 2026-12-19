@@ -56,11 +56,31 @@ def abs_url(p):
     return p if p.startswith("http") else SITE + "/" + p
 
 
+def mono_logo(path):
+    """Vit logga med full täckning (till exempel för grå ton via CSS), så att alla får samma grå ton."""
+    from PIL import Image
+    src = os.path.join(ROOT, path)
+    out = os.path.join(ROOT, "media/logos/mono", os.path.basename(path))
+    if not os.path.isfile(out) or os.path.getmtime(out) < os.path.getmtime(src):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        im = Image.open(src).convert("RGBA")
+        a = im.split()[3]
+        vals = sorted(v for v in a.getdata() if v > 20)
+        ref = vals[int(len(vals) * 0.9)] if vals else 255
+        a = a.point(lambda v: 0 if v <= 20 else min(255, int(v * 255 / max(ref, 1))))
+        w = Image.new("RGBA", im.size, (255, 255, 255, 255))
+        w.putalpha(a)
+        w.save(out)
+    return "media/logos/mono/" + os.path.basename(path)
+
+
 def client_logos(items=None):
     """Kundloggor i jämn optisk storlek: varje logga får ungefär samma yta."""
     from PIL import Image
     lis = []
     for name, path in (items or CLIENTS):
+        if items:
+            path = mono_logo(path)
         w, h = Image.open(os.path.join(ROOT, path)).size
         ratio = w / h
         height = max(12, min(27, (680 / ratio) ** 0.5))

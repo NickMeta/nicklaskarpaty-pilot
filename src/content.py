@@ -461,7 +461,7 @@ ALL_CLIENTS = [(n, "media/logos/" + f + ".png") for n, f in [
     ("ICA", "ica"), ("AstraZeneca", "astrazeneca"), ("Zeekr", "zeekr"), ("Lynk & Co", "lynk-co"),
     ("Android", "android"), ("JM", "jm"), ("Mat.se", "mat-se"), ("Einride", "einride"),
     ("H&M", "hm"), ("Uniqlo", "uniqlo"), ("Apoteket", "apoteket"), ("Klarna", "klarna"),
-    ("AJ", "aj"), ("Reach for Change", "reach-for-change"), ("Schweppes", "schweppes"), ("Stena Line", "stena-line"),
+    ("AJ", "aj"), ("Intel", "intel"), ("Schweppes", "schweppes"), ("Stena Line", "stena-line"),
 ]]
 # Kamerasystem längst ned. Typ: "mono" görs vit, "badge" visas i gråskala med sina detaljer.
 GEAR = [
