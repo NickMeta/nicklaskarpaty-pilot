@@ -87,6 +87,8 @@ def client_logos(items=None):
         width = min(80, height * ratio)
         if name == "Polestar":
             width = 100
+        if name == "Schweppes":
+            width = 56
         height = width / ratio
         lis.append(f'<li><img class="lg cl" src="{asset(path)}" alt="{e(name)}" width="{round(width)}" height="{round(height)}" loading="lazy"></li>')
     return f'<ul class="logos clients{" all" if items else ""}">' + "".join(lis) + "</ul>"
