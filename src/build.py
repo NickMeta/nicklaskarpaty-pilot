@@ -65,9 +65,11 @@ def client_logos(items=None):
         ratio = w / h
         height = max(12, min(27, (680 / ratio) ** 0.5))
         width = min(80, height * ratio)
+        if name == "Polestar":
+            width = 100
         height = width / ratio
         lis.append(f'<li><img class="lg cl" src="{asset(path)}" alt="{e(name)}" width="{round(width)}" height="{round(height)}" loading="lazy"></li>')
-    return '<ul class="logos clients">' + "".join(lis) + "</ul>"
+    return f'<ul class="logos clients{" all" if items else ""}">' + "".join(lis) + "</ul>"
 
 
 def person_schema():
@@ -189,7 +191,7 @@ def tile(f, big=False):
     else:
         open_ = f'<button class="tile" type="button" data-play="{f["p"]}:{f["id"]}" data-title="{title} · {e(f["s"])}">'
         close, act = "</button>", "&#9654; PLAY"
-    fr = ' r169' if f.get("r169") else ''
+    fr = ' r169' if f.get("r169") else (' r916' if f.get("r916") else '')
     return (f'{open_}<div class="frame{fr}"><img src="{src(f["img"])}" alt="Still from {title}" loading="lazy">'
             f'<span class="act">{act}</span></div><div class="meta">{title}<small>{e(f["s"])}</small></div>{close}')
 
@@ -242,7 +244,7 @@ def write(path, text):
 # ---------------------------------------------------------------- Startsida
 def home_films(key):
     if key == "doc":
-        return FILMS["doc"][:2] + FILMS["bdoc"][:2]
+        return FILMS["doc"]
     if key == "branded":
         # Startsidan: etta i varje kategori, och tvåan i den första kategorin
         by = {k: [f for f in FILMS["branded"] if branded_cat(f) == k] for k, _, _ in BRANDED_PARTS}
@@ -250,7 +252,8 @@ def home_films(key):
         out = [by[k][0] for k, _, _ in BRANDED_PARTS if by[k]]
         if len(by[first]) > 1:
             out.insert(1, by[first][1])
-        return out[:6]
+        extra = [f for f in FILMS["branded"] if f["id"] in ("GmVsIdWZknA", "bbcfcf1f-63de-42c1-b7d0-2d601770f611")]
+        return out[:4] + sorted(extra, key=lambda f: 0 if f["id"] == "GmVsIdWZknA" else 1)
     return FILMS.get(key, [])[:HOME_COUNT.get(key, 6)]
 
 
@@ -280,7 +283,6 @@ def home():
   <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="{asset('media/hero-poster.jpg')}"><source src="{asset('media/hero.mp4')}" type="video/mp4"></video>
   <script>(function(){{var v=document.getElementById('hero-video'),c=navigator.connection;if((window.innerWidth*(window.devicePixelRatio||1))>=1500&&!(c&&c.saveData)){{v.src="{asset('media/hero-1080.mp4')}";v.load();}}}})();</script>
   <div class="veil" aria-hidden="true"></div>
-  <button class="vplay" id="vplay" type="button" hidden aria-label="Play background film">{PLAY}</button>
   <div class="guide" id="guide" aria-hidden="true">
     <div class="g-top"></div><div class="g-bot"></div><div class="g-mask"></div>
     <div class="g-frame"><i></i><i></i><i></i><i></i></div><div class="g-cross"></div>

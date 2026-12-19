@@ -61,16 +61,12 @@
   // Ramguide och tidkod
   var v = $('#hero-video'), tc = $('#tc'), gd = $('#guide'), gt = $('#gt');
   if (v) {
-    var vb = $('#vplay');
-    var showBtn = function () { if (vb) vb.hidden = false; };
-    if (vb) vb.addEventListener('click', function () { v.play().then(function () { vb.hidden = true; }).catch(function () {}); });
-    if (reduce) { v.pause(); v.removeAttribute('autoplay'); showBtn(); }
+    var showBtn = function () {};
+    if (reduce) { v.pause(); v.removeAttribute('autoplay'); }
     else {
       v.muted = true;
       var p = v.play();
       if (p && p.catch) p.catch(showBtn);
-      // Om filmen fortfarande står still efter några sekunder visas knappen
-      setTimeout(function () { if (v.paused) showBtn(); }, 2500);
     }
     // Mjuk slinga: tona till svart strax före slutet, starta om, tona upp
     var veil = $('.hero .veil');

@@ -446,7 +446,7 @@ def genre_page(p, key):
             if not items:
                 continue
             parts.append(f'<section class="doc-part" id="{k}" aria-labelledby="{k}-h"><div class="part-head"><h2 id="{k}-h">{B.e(name)}</h2><p>{B.e(blurb)}</p></div>'
-                         f'<div class="tiles">' + "".join(B.tile(f) for f in items) + "</div></section>")
+                         f'<div class="tiles{" tiles916" if k == "social" else ""}">' + "".join(B.tile(f) for f in items) + "</div></section>")
         tiles = '<div class="films">' + "".join(parts) + "</div>"
         rest = []
     if rest:

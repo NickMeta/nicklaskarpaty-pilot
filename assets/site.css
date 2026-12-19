@@ -403,3 +403,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
 .stills { margin: 24px 0; }
 .stills .cap { font-size: 14px; color: var(--mute); margin: -6px 0 0; }
 .article .stills { max-width: var(--still-w); margin: 40px auto; }
+
+/* Branded, Social Media: stående miniatyrer 9:16, sex i bredd för överblick */
+.frame.r916 { aspect-ratio: 9 / 16; }
+@media (min-width: 600px) { .films .tiles.tiles916 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .films .tiles.tiles916 { grid-template-columns: repeat(6, 1fr); gap: 22px 14px; } }
+/* Kundloggor på Branded: tydligare */
+.logos.clients.all .lg.cl { opacity: .88; filter: brightness(1.15); }
+.logos.clients.all .lg.cl:hover { opacity: 1; }
