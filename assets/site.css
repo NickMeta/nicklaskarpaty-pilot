@@ -409,5 +409,5 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
 @media (min-width: 600px) { .films .tiles.tiles916 { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1000px) { .films .tiles.tiles916 { grid-template-columns: repeat(6, 1fr); gap: 22px 14px; } }
 /* Kundloggor på Branded: tydligare */
-.logos.clients.all .lg.cl { opacity: .88; filter: brightness(1.15); }
+.logos.clients.all .lg.cl { opacity: .92; filter: brightness(1.6) contrast(1.1); }
 .logos.clients.all .lg.cl:hover { opacity: 1; }
