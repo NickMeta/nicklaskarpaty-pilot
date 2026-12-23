@@ -1,4 +1,4 @@
-"""Bygger den riktiga sajten till en egen mapp, för Cloudflare Pages (grenen "live").
+"""Bygger den riktiga sajten till en egen mapp, för Cloudflare Workers (grenen "live", statiska filer i public/).
 
     python3 src/live.py MAPP
 
@@ -24,15 +24,30 @@ HEADERS = """/*
 /media/*
   Cache-Control: public, max-age=2592000
 
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
+https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
 """
 
 
-def main(out):
+WRANGLER = """{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "nicklaskarpaty",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
+"""
+
+
+def main(top):
+    os.makedirs(top, exist_ok=True)
+    with open(os.path.join(top, "wrangler.jsonc"), "w") as fh:
+        fh.write(WRANGLER)
+    out = os.path.join(top, "public")
+    shutil.rmtree(out, ignore_errors=True)
     tmp = os.path.join(tempfile.mkdtemp(), "site")
     shutil.copytree(ROOT, tmp, ignore=shutil.ignore_patterns(".git", "__pycache__"))
     subprocess.run([sys.executable, "src/build.py", "--live"], cwd=tmp, check=True, stdout=subprocess.DEVNULL)

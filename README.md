@@ -10,7 +10,7 @@ Pilot för nya nicklaskarpaty.com. Testsida, inte den riktiga sajten. Allt är s
 Texter, filmer, loggor och kontaktuppgifter finns i `src/content.py` (och sidtexterna i `src/build.py`).
 Bygg om sidorna med `python3 src/build.py` (testadress) eller `python3 src/build.py --live` (riktiga sajten).
 
-## Riktiga sajten (Cloudflare Pages)
+## Riktiga sajten (Cloudflare Workers, statiska filer)
 
-Grenen `live` innehåller bara den färdiga sajten. Cloudflare Pages publicerar den utan byggsteg.
+Grenen `live` innehåller bara den färdiga sajten. Cloudflare publicerar mappen `public` utan byggsteg (wrangler.jsonc).
 `src/live.py MAPP` bygger den. Ändra aldrig direkt i `live`: ändra i `main`, testa, och bygg om.
