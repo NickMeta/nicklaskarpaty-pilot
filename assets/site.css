@@ -431,3 +431,4 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
   .logos.clients li { min-height: 18px; }
   .logos.clients .lg.cl { max-width: 40px; max-height: 14px; }
 }
+.tiles { align-items: start; }
