@@ -380,6 +380,9 @@ def faq_html_and_schema():
     return html, schema
 
 
+# Bara på testadressen: på riktiga sajten ska Google följa omdirigeringen.
+NOINDEX = '<meta name="robots" content="noindex">'
+
 DOC_STILLS = ["media/img/doc-04.jpg", "media/img/doc-03.jpg",
               "media/wix/f828c5_5c2ce42f136f4f129a7355ab3aa0f446-fit-1200x1200.jpg",
               "media/wix/f828c5_515663fd08844004b004b3c81d77c566-fit-1200x1200.jpg"]
@@ -506,6 +509,6 @@ def redirect_files(pages):
         fh.write("/_files/ugd/f828c5_3c3f0ec01c2c4bd4bee151167dc82887.pdf  /downloads  301\n")
     for old, new in rules:
         target = B.url(new)
-        B.write(old, f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+        B.write(old, f"""<!doctype html><html lang="en"><head><meta charset="utf-8">{"" if B.LIVE else NOINDEX}
 <title>Moved</title><link rel="canonical" href="{B.SITE}{new}"><meta http-equiv="refresh" content="0; url={target}"></head>
 <body><p>This page has moved to <a href="{target}">{B.SITE}{new}</a>.</p></body></html>""")

@@ -362,6 +362,9 @@ DRAMA_SECTIONS = [
 ]
 
 
+SHOW_GRADE = False
+
+
 def drama():
     path = "/drama-cinematography"
     title = "Drama & Fiction Cinematographer | Nicklas Karpaty, FSF"
@@ -380,6 +383,21 @@ def drama():
                     for h, ps in DRAMA_SECTIONS)
     q = QUOTES[1]
     others = "".join(f'<li><a href="{url(g["href"])}">{e(g["name"])}</a></li>' for g in GENRES if g["key"] != "drama")
+    # LOG/grade-blocket är dolt tills en riktig LOG-bild finns: sätt SHOW_GRADE = True.
+    craft = f"""  <section class="craft" aria-labelledby="craft-h"><div class="wrap">
+  <div>
+    <h2 id="craft-h">From sensor to screen</h2>
+    <p>The look is decided before the camera rolls: lens, light, exposure and a show LUT built for the story. The grade finishes what was planned on set.</p>
+    <p>I always work with a professional colourist to develop a LUT that fits the film, so the image we see on set is the image we finish.</p>
+    <p class="note">Grade: Sebastian Guest, Terrassen Post, Stockholm. Test image, to be replaced with a real LOG frame and its final grade.</p>
+  </div>
+  <div class="wipe">
+    <img src="{asset('media/grade-flat.jpg')}" alt="The frame as recorded in LOG, before grading" loading="lazy">
+    <img class="after" src="{asset('media/grade-graded.jpg')}" alt="The same frame after the final grade" loading="lazy">
+    <span class="bar"></span><span class="tag l">LOG</span><span class="tag r">GRADE</span>
+    <input id="wr" type="range" min="0" max="100" value="50" aria-label="Compare the LOG image with the final grade">
+  </div>
+</div></section>""" if SHOW_GRADE else ""
     body = f"""{head(title, desc, path, abs_url(first['img']), schema)}
 <body class="page">{header(path)}
 <main id="main">
@@ -398,20 +416,7 @@ def drama():
 
   <div class="prose"><div class="wrap">{prose}</div></div>
 
-  <section class="craft" aria-labelledby="craft-h"><div class="wrap">
-  <div>
-    <h2 id="craft-h">From sensor to screen</h2>
-    <p>The look is decided before the camera rolls: lens, light, exposure and a show LUT built for the story. The grade finishes what was planned on set.</p>
-    <p>I always work with a professional colourist to develop a LUT that fits the film, so the image we see on set is the image we finish.</p>
-    <p class="note">Grade: Sebastian Guest, Terrassen Post, Stockholm. Test image, to be replaced with a real LOG frame and its final grade.</p>
-  </div>
-  <div class="wipe">
-    <img src="{asset('media/grade-flat.jpg')}" alt="The frame as recorded in LOG, before grading" loading="lazy">
-    <img class="after" src="{asset('media/grade-graded.jpg')}" alt="The same frame after the final grade" loading="lazy">
-    <span class="bar"></span><span class="tag l">LOG</span><span class="tag r">GRADE</span>
-    <input id="wr" type="range" min="0" max="100" value="50" aria-label="Compare the LOG image with the final grade">
-  </div>
-</div></section>
+{craft}
 
   <figure class="pullquote" style="margin:0"><div class="wrap">
     <blockquote>{e(q[0])}</blockquote>

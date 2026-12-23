@@ -4,7 +4,6 @@ Pilot för nya nicklaskarpaty.com. Testsida, inte den riktiga sajten. Allt är s
 
 - `index.html`, `drama-cinematography/`, `post/virtual-production-led-volume-cinematographer/` är piloten i design A.
 - Länkar till sidor som inte är byggda än går till nuvarande Wix-sidan.
-- `utkast.html` och `a–d-*.html` är de tidigare designutkasten.
 
 ## Ändra innehåll
 

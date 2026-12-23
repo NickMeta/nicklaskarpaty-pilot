@@ -139,7 +139,8 @@ def ai(page):
     desc = "Cinematographer Nicklas Karpaty, FSF works with AI previs, storyboarding and virtual production, and is developing ShotWizard, an app for shot and lighting planning."
     service = {"@type": "Service", "@id": B.SITE + path + "#service", "name": "AI previsualisation and visual development",
                "provider": {"@id": B.SITE + "/#person"}, "areaServed": ["Sweden", "Europe", "Worldwide"], "url": B.SITE + path, "description": desc}
-    after = placeholder_quote("from a director or producer about previs.") + cta("Want to see your film before we shoot it?")
+    after = quote("It's an immense relief to know I have Nicklas by my side. […] With Nicklas, however, there's rarely a need to fix things in post.",
+                  "David Stavenow", "Film Director, Writer") + cta("Want to see your film before we shoot it?")
     split_page(path, "AI, VP & Visual Development", "AI & previs", title, desc,
                "Previs, storyboards and planning tools, so we can see the film together before we shoot it.",
                rows, after, B.abs_url("media/wix/" + os.path.basename(glob.glob(os.path.join(B.ROOT, "media/wix/f828c5_bc038e*.jpg"))[0])), [service])
@@ -162,7 +163,7 @@ def downloads(page):
 def legal(page):
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
     S = [
-        ("privacy", "Who is responsible", p(f"This website is run by Nordic Light Cinematography AB (Nicklas Karpaty, FSF), Sweden, which is the controller of the personal data described here. Contact: {mail}, {PHONE}.")),
+        ("privacy", "Who is responsible", p(f"This website is run by Nordic Light Cinematography AB (Nicklas Karpaty, FSF), Sweden, which is the controller of the personal data described here. Contact: {mail}, {PHONE}. Send me an email if you need the company registration number or postal address.")),
         ("", "What I process, and why", p("<strong>When you contact me</strong> by email or phone I process your name, contact details and what you write or tell me, so that I can answer you, prepare a quote and carry out an assignment. The legal basis is my legitimate interest in answering enquiries, or performance of a contract once we work together (GDPR Article 6(1)(f) and 6(1)(b)).",
                 "<strong>When we work together</strong> I also process invoicing details. Accounting records are kept because the law requires it (Article 6(1)(c)).",
                 "<strong>When you visit the site</strong> the hosting provider processes technical data such as your IP address to deliver the pages and keep them secure (legitimate interest, Article 6(1)(f)).",
@@ -179,7 +180,7 @@ def legal(page):
                 "You are welcome to view and link to the site. Copying, publishing or otherwise reusing material requires written permission. The material may not be used to train AI models without written permission.")),
         ("", "Liability", p("I work to keep the information here correct, but it is provided as it is and may change. I am not responsible for the content of external sites that this site links to. Nothing in these terms limits rights you have under mandatory law.")),
         ("", "Law and changes", p("These terms are governed by Swedish law, and disputes are settled by Swedish courts unless mandatory law says otherwise. If this page changes, the new version is published here.",
-                "Last updated: 17 December 2026.")),
+                "Last updated: 23 December 2026.")),
     ]
     sections = "".join(f'<section><h2{f" id={chr(34)}{i}{chr(34)}" if i else ""}>{h}</h2><div class="body">{t}</div></section>' for i, h, t in S)
     path = "/privacypolicy"
