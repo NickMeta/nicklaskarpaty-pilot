@@ -49,28 +49,30 @@
   // Referenser
   var figs = $$('.qbox figure'), dots = $$('.qdots i'), qi = 0, qt;
   function show(n) { qi = (n + figs.length) % figs.length; figs.forEach(function (f, i) { f.classList.toggle('on', i === qi); }); dots.forEach(function (d, i) { d.classList.toggle('on', i === qi); }); }
-  function auto() { clearInterval(qt); if (!reduce && figs.length > 1) qt = setInterval(function () { show(qi + 1); }, 8000); }
+  function auto() { clearInterval(qt); if (figs.length > 1) qt = setInterval(function () { show(qi + 1); }, 7000); }
   if (figs.length) {
     var qp = $('#qp'), qn = $('#qn');
     if (qp) qp.addEventListener('click', function () { show(qi - 1); auto(); });
     if (qn) qn.addEventListener('click', function () { show(qi + 1); auto(); });
-    var qb = $('.qbox'); qb.addEventListener('mouseenter', function () { clearInterval(qt); }); qb.addEventListener('mouseleave', auto);
+    // Pausa bara med mus. På pekskärm finns ingen "mouseleave", då skulle bläddringen stanna för gott.
+    var qb = $('.qbox');
+    if (window.matchMedia('(hover: hover)').matches) { qb.addEventListener('mouseenter', function () { clearInterval(qt); }); qb.addEventListener('mouseleave', auto); }
     show(0); auto();
   }
 
   // Ramguide och tidkod
   var v = $('#hero-video'), tc = $('#tc'), gd = $('#guide'), gt = $('#gt');
   if (v) {
-    var showBtn = function () {};
-    if (reduce) { v.pause(); v.removeAttribute('autoplay'); }
-    else {
-      v.muted = true;
-      var p = v.play();
-      if (p && p.catch) p.catch(showBtn);
-    }
+    // Bakgrundsfilmen är lugn och utan ljud och spelas för alla (Nicklas beslut 2026-12-23).
+    // Säger webbläsaren nej, till exempel i strömsparläge, startar den vid första beröringen.
+    var seen = true;
+    var start = function () { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var onTouch = function () { if (v.paused && seen) start(); if (!v.paused) ['touchend', 'click'].forEach(function (n) { document.removeEventListener(n, onTouch); }); };
+    ['touchend', 'click'].forEach(function (n) { document.addEventListener(n, onTouch, { passive: true }); });
+    start();
     // Mjuk slinga: tona till svart strax före slutet, starta om, tona upp
     var veil = $('.hero .veil');
-    if (veil && !reduce) {
+    if (veil) {
       v.loop = false;
       var watch = function () {
         if (v.duration && !v.paused && v.duration - v.currentTime < 0.55) veil.classList.add('on');
@@ -83,15 +85,16 @@
           v.currentTime = 0;
           var r = v.play();
           var lift = function () { veil.classList.add('up'); veil.classList.remove('on'); setTimeout(function () { veil.classList.remove('up'); }, 800); };
-          if (r && r.then) r.then(lift, function () { lift(); showBtn(); }); else lift();
+          if (r && r.then) r.then(lift, lift); else lift();
         }, 100);
       });
     }
     // Pausa filmen när den inte syns, spara batteri och processor
-    if ('IntersectionObserver' in window && !reduce) {
+    if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (en) {
-          if (en.isIntersecting) { if (v.paused && vb && vb.hidden) v.play().catch(function () {}); }
+          seen = en.isIntersecting;
+          if (seen) { if (v.paused && !v.ended) start(); }
           else if (!v.paused) v.pause();
         });
       }, { threshold: 0.05 }).observe(v);

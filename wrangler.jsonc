@@ -4,8 +4,11 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  "main": "./worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/media/hero.mp4", "/media/hero-1080.mp4"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }

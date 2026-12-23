@@ -411,3 +411,23 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
 /* Kundloggor på Branded: tydligare */
 .logos.clients.all .lg.cl { opacity: .5; filter: none; }
 .logos.clients.all .lg.cl:hover { opacity: .9; }
+
+/* Mobil: två filmer i bredd, mindre loggor */
+@media (max-width: 599px) {
+  .tiles, .films .tiles, .films .tiles.tiles916 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .tiles .frame { aspect-ratio: 16 / 9; }
+  .tiles .frame.r916 { aspect-ratio: 9 / 16; }
+  .tiles .meta { margin-top: 8px; font-size: 15px; line-height: 1.25; }
+  .tiles .meta small { font-size: 12px; margin-top: 2px; }
+  .tiles .frame .act { right: 8px; bottom: 8px; font-size: 10px; }
+  .still.pair { aspect-ratio: auto; }
+  .still.pair img { flex: 1 1 0; width: 0; height: auto; }
+}
+@media (max-width: 759px) {
+  .logos.gear { flex-wrap: nowrap; justify-content: space-between; gap: 14px; }
+  .logos.gear li { flex: 0 1 auto; min-width: 0; min-height: 0; }
+  .logos.gear .lg { height: calc(var(--h, 26px) * .62); }
+  .logos.clients { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 12px; }
+  .logos.clients li { min-height: 18px; }
+  .logos.clients .lg.cl { max-width: 40px; max-height: 14px; }
+}
