@@ -19,7 +19,7 @@ HEADERS = """/*
   Referrer-Policy: strict-origin-when-cross-origin
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600
 
 /media/*
   Cache-Control: public, max-age=2592000
