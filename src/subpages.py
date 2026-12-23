@@ -105,7 +105,7 @@ def process(page):
         ("1. Narrative drama: the visual subtext", p(x(5), x(6)), [pic("d39050", a)]),
         ("2. Commercial &amp; branding: aesthetic precision", p(x(8), x(9)), [pic("85b63d", a), pic("986482", a)]),
         ("3. Documentary: the art of observation", p(x(11), x(12)), [img("media/img/doc-04.jpg", a), img("media/img/doc-03.jpg", a)]),
-        ("4. AI-driven previsualisation", p(x(14), x(23), f'<a class="tlink" href="{B.url("/content-ai")}">More about AI and previs</a>'), [pic("6e43e5", a), pic("bc038e", "AI previs frame by Nicklas Karpaty"), pic("0903d4", "AI previs frame by Nicklas Karpaty")]),
+        ("4. AI-driven previsualisation", p(x(14), x(23), f'<a class="tlink" href="{B.url("/content-ai")}">More about AI and previs</a>'), [pic("6e43e5", a), img("media/img/ai-previs-frontier-couple.jpg", "AI previs frame by Nicklas Karpaty: frontier couple in warm backlight"), img("media/img/ai-storyboard-notebook.jpg", "AI image by Nicklas Karpaty: notebook with storyboard frames")]),
     ]
     faq, sch = P.faq_html_and_schema()
     q = QUOTES[0]
@@ -120,11 +120,17 @@ def ai(page):
         ("AI previs",
          p("I build key frames for a film before we shoot it: light, lens, palette, weather and time of day. The director, the producer and the client can react to an image instead of a description.",
            "It is quick to try three versions of a scene in prep. It is expensive to discover on the shooting day that we had three different films in our heads."),
-         [pic("bc038e", a), pic("0903d4", a), pic("0bf1cb", a)]),
+         [img("media/img/ai-previs-viking-longship.jpg", "AI previs frame by Nicklas Karpaty: Viking at the stern of a longship in cold fjord light"),
+          img("media/img/ai-previs-control-room.jpg", "AI previs frame by Nicklas Karpaty: woman lit by monitors in a control room"),
+          img("media/img/ai-previs-surveillance-wall.jpg", "AI previs frame by Nicklas Karpaty: woman seen from behind in front of a wall of screens"),
+          img("media/img/ai-previs-washroom-mirror.jpg", "AI previs frame by Nicklas Karpaty: man at a washroom mirror under fluorescent light"),
+          img("media/img/ai-previs-violin-light-study.jpg", "AI light study by Nicklas Karpaty: violin against a dark background")]),
         ("Storyboarding &amp; visual development",
          p("From script or treatment I develop storyboards, mood frames and pitch material: how a sequence cuts together, what the world looks like and how the light changes through the story.",
            "Useful for financing and pitching, and then again as a shared reference for the whole crew."),
-         [pic("447374", a), pic("ddc6cc", a), pic("494d35", "Concept poster by Nicklas Karpaty"), pic("c02149", "Concept poster by Nicklas Karpaty"), pic("55f97b", "Concept poster by Nicklas Karpaty")]),
+         [img("media/img/ai-storyboard-notebook.jpg", "AI image by Nicklas Karpaty: director's notebook with hand-drawn storyboard frames"),
+          img("media/img/ai-character-sheet-frontiersman.jpg", "AI character sheet by Nicklas Karpaty: costume and details from several angles"),
+          img("media/img/ai-previs-frontier-couple.jpg", "AI previs frame by Nicklas Karpaty: frontier couple in warm backlight"), pic("494d35", "Concept poster by Nicklas Karpaty"), pic("c02149", "Concept poster by Nicklas Karpaty"), pic("55f97b", "Concept poster by Nicklas Karpaty")]),
         ("ShotWizard",
          p("I am developing ShotWizard, an app for planning and previsualising a shoot. It breaks a script down into camera setups, helps solve the scene with set and blocking, and draws the lighting plan for the gaffer and the crew.",
            "It comes out of the questions I answer in prep on every job: where is the camera, where are the actors, where is the light, and how many setups is this day really?"),
@@ -143,7 +149,7 @@ def ai(page):
                   "David Stavenow", "Film Director, Writer") + cta("Want to see your film before we shoot it?")
     split_page(path, "AI, VP & Visual Development", "AI & previs", title, desc,
                "Previs, storyboards and planning tools, so we can see the film together before we shoot it.",
-               rows, after, B.abs_url("media/wix/" + os.path.basename(glob.glob(os.path.join(B.ROOT, "media/wix/f828c5_bc038e*.jpg"))[0])), [service])
+               rows, after, B.abs_url("media/img/ai-previs-viking-longship.jpg"), [service])
 
 
 def downloads(page):
