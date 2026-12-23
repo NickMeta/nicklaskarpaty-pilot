@@ -203,6 +203,16 @@ def legal(page):
     B.write(path, body)
 
 
+def not_found():
+    path = "/404-sida"
+    split_page(path, "Page not found", "Not found", "Page not found | Nicklas Karpaty, FSF",
+               "The page you are looking for has moved or no longer exists.",
+               "The page has moved or no longer exists. These links will take you further.",
+               [("Films", p(*[f'<a class="tlink" href="{B.url(u)}">{t}</a>' for t, u in [
+                   ("Drama &amp; Fiction", "/drama-cinematography"), ("Documentary", "/documentary-cinematography"),
+                   ("Branded &amp; Fashion", "/branded-cinematography"), ("Blog", "/blog")]]), [])])
+
+
 BUILDERS = {
     "/virtualproduction-cinematography": vp,
     "/cinematography-process": process,

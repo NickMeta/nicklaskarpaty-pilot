@@ -566,6 +566,7 @@ def run():
     for path, key in GENRE_PAGES.items():
         if path in wix:
             S.vp(wix[path]) if key == "vp" else P.genre_page(wix[path], key)
+    S.not_found()
     for path in TEXT_PAGES:
         if path not in wix:
             continue
