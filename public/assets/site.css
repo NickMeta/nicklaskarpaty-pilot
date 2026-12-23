@@ -433,3 +433,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
 }
 .tiles { align-items: start; }
 /* mobiljusteringar 2026-12-23 */
+/* Texten följer med när bildspalten är lång */
+@media (min-width: 980px) { .srow .stext { position: sticky; top: 116px; } }
+/* Affischer: alltid hela, aldrig beskurna i kanten */
+.still.pair { align-items: center; }
+.still.pair img { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 599px) { .still.pair { align-items: flex-start; } .still.pair img { flex: 1 1 0; } }
