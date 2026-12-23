@@ -382,7 +382,7 @@ def drama():
     prose = "".join(f'<section><h2>{e(h)}</h2><div class="body">' + "".join(f"<p>{e(p)}</p>" for p in ps) + "</div></section>"
                     for h, ps in DRAMA_SECTIONS)
     q = QUOTES[1]
-    others = "".join(f'<li><a href="{url(g["href"])}">{e(g["name"])}</a></li>' for g in GENRES if g["key"] != "drama")
+    others = "".join(f'<li><a href="{url(g["href"])}">{e(g["name"])}</a></li>' for g in GENRES if g["key"] not in ("drama", "vp"))
     # LOG/grade-blocket är dolt tills en riktig LOG-bild finns: sätt SHOW_GRADE = True.
     craft = f"""  <section class="craft" aria-labelledby="craft-h"><div class="wrap">
   <div>

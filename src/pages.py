@@ -475,7 +475,7 @@ def genre_page(p, key):
               {"@type": "WebPage", "@id": B.SITE + path, "url": B.SITE + path, "name": title, "description": desc,
                "about": {"@id": B.SITE + path + "#service"}, "inLanguage": "en"},
               B.crumbs_schema([("Home", "/"), (g["name"], path)])]
-    others = "".join(f'<li><a href="{B.url(x["href"])}">{B.e(x["name"])}</a></li>' for x in GENRES if x["key"] != key and not (key == "doc" and x["key"] == "vp"))
+    others = "".join(f'<li><a href="{B.url(x["href"])}">{B.e(x["name"])}</a></li>' for x in GENRES if x["key"] not in (key, "vp"))
     og = B.abs_url(LOCAL_IMG[hero_id]) if hero_id in LOCAL_IMG else (wix_img(hero_id, 1600) if hero_id else B.abs_url(VP_POST["img"]))
     body = f"""{B.head(title, desc, path, og, schema)}
 <body class="page">{B.header(path)}

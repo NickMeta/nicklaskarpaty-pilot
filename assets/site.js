@@ -108,6 +108,12 @@
     gt.addEventListener('click', toggle);
   }
 
+  // Moodboard och storyboard: klick öppnar bilden i full storlek
+  $$('.still img[src*="-brotherhood"]').forEach(function (i) {
+    i.style.cursor = 'zoom-in'; i.title = 'Open full size';
+    i.addEventListener('click', function () { window.open(i.src.split('?')[0], '_blank', 'noopener'); });
+  });
+
   // LOG mot gradering
   var wipe = $('.wipe'), wr = $('#wr');
   if (wipe && wr) wr.addEventListener('input', function () { wipe.style.setProperty('--p', wr.value + '%'); });
