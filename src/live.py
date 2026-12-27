@@ -24,6 +24,10 @@ HEADERS = """/*
 /media/*
   Cache-Control: public, max-age=2592000
 
+/media/*.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
 """
