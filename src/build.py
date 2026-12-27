@@ -280,7 +280,7 @@ def home_films(key):
 
 
 def home():
-    title = "Nicklas Karpaty, FSF | Cinematographer & Director of Photography, Stockholm"
+    title = "Nicklas Karpaty, FSF | Swedish Cinematographer & DoP, Stockholm"
     desc = "Nicklas Karpaty, FSF is a director of photography for drama, documentary, commercials and virtual production. Stockholm & Gothenburg, working internationally."
     schema = [person_schema(), org_schema(), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": NAME_FULL, "publisher": {"@id": SITE + "/#person"}, "inLanguage": "en"}]
     blocks = []
@@ -334,7 +334,7 @@ def home():
   <div>
     <h2 id="about-h">About</h2>
     <p class="lead">Storytelling dictates the language.</p>
-    <p>I've worked as a cinematographer for more than 20 years, across international drama, award-winning festival films and premium commercial work. I don't carry a fixed style from job to job. Each script tells me what the image needs to be.</p>
+    <p>I'm a Swedish cinematographer (filmfotograf) and have worked in film for more than 20 years, across international drama, award-winning festival films and premium commercial work. I don't carry a fixed style from job to job. Each script tells me what the image needs to be.</p>
     <p>Directors tend to describe me as a steady hand with an open, experimental eye. Clear communication and structure on set, and room to try things. I'm rooted in traditional craft, and I use new tools where they earn their place, such as AI-driven previsualisation that lets us test ideas long before the camera rolls.</p>
     <p>I run Nordic Light Cinematography AB from Stockholm and work from Gothenburg as well, on productions in Sweden and abroad. I'm a member of FSF, the Swedish Society of Cinematographers.</p>
     <div class="links"><a class="tlink" href="{url('/cinematography-process')}">My process</a><a class="tlink" href="{url('/downloads')}">CV &amp; Downloads</a></div>
@@ -367,7 +367,7 @@ SHOW_GRADE = False
 
 def drama():
     path = "/drama-cinematography"
-    title = "Drama & Fiction Cinematographer | Nicklas Karpaty, FSF"
+    title = "Drama Cinematographer, Sweden | Nicklas Karpaty, FSF"
     desc = "Nicklas Karpaty, FSF is a cinematographer for drama and fiction. Script-first, Nordic light and AI-driven previs. Stockholm & Gothenburg, working internationally."
     films = FILMS["drama"]
     first, rest = films[0], films[1:]

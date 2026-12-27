@@ -412,7 +412,9 @@ def genre_page(p, key):
     path = p["path"]
     g = next(x for x in GENRES if x["key"] == key)
     h1 = page_title(p)
-    title = p["title"] if "|" in p["title"] else f"{g['name']} Cinematographer | {NAME_FULL}"
+    # Titlar med sökorden från Wix-statistiken, Nicklas beslut 2026-12-27. Rubriken (H1) är oförändrad.
+    title = {"doc": f"Documentary Cinematographer, Sweden | {NAME_FULL}", "branded": f"Commercial Cinematographer, Sweden | {NAME_FULL}"}.get(
+        key, p["title"] if "|" in p["title"] else f"{g['name']} Cinematographer | {NAME_FULL}")
     desc = p.get("desc") or g["blurb"]
     blocks, hero_id = strip_before_title(p["blocks"])
     intro_text = first_text(blocks)
