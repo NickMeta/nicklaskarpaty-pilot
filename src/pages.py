@@ -247,6 +247,13 @@ def read_minutes(blocks):
 
 
 # ---------------------------------------------------------------- Blogginlägg
+# Egen omslagsbild i stället för inläggets första bild (som då ligger kvar i texten): fil, alt-text
+POST_HERO = {
+    "/post/a-week-of-content-for-ica-a-case-study-in-production-velocity-and-authenticity-at-speed":
+        ("media/img/ica-less-is-more.jpg", "Woman with red hair smiling beside a white dog, frame from ICA's Less is More fashion campaign"),
+}
+
+
 def post_page(p):
     path = p["path"]
     title = page_title(p)
@@ -256,8 +263,12 @@ def post_page(p):
     hero_abs = hero if hero.startswith("http") else B.SITE + "/" + LOCAL_IMG.get(img_id, "media/hero-poster.jpg")
     blocks = list(p["blocks"])
     hero_cap = ""
+    hero_alt = ""
+    own = POST_HERO.get(path)
+    if own:
+        hero, hero_abs, hero_alt = B.asset(own[0]), B.abs_url(own[0]), own[1]
     # Den första bilden visas som stor omslagsbild, med sin bildtext
-    if img_id:
+    if img_id and not own:
         i = next(i for i, b in enumerate(blocks) if b["t"] == "img" and b["id"] == img_id)
         if i + 1 < len(blocks) and blocks[i + 1]["t"] == "cap":
             hero_cap = blocks[i + 1]["x"]
@@ -290,7 +301,7 @@ def post_page(p):
       <p class="byline">By <b>{NAME_FULL}</b>{' · ' + dates if dates else ''} · {read_minutes(p['blocks'])} min read</p>
     </header>
   </div>
-  {f'<figure class="wrap article-hero" style="margin:0 auto"><img src="{hero}" alt="{B.e(hero_cap or title)}">' + (f'<figcaption>{B.e(hero_cap)}</figcaption>' if hero_cap else '') + '</figure>' if img_id else ''}
+  {f'<figure class="wrap article-hero" style="margin:0 auto"><img src="{hero}" alt="{B.e(hero_alt or hero_cap or title)}">' + (f'<figcaption>{B.e(hero_cap)}</figcaption>' if hero_cap else '') + '</figure>' if img_id else ''}
   <article class="article"><div class="wrap"><div class="body">
 {render_blocks(blocks)}
 <div class="author"><img src="{B.asset('media/portrait.jpg')}" alt="" width="72" height="72" loading="lazy"><div><b>{NAME_FULL}</b><span>Director of Photography. {LOCATION}.</span></div></div>
@@ -313,9 +324,10 @@ def blog_index(posts):
     cards = []
     for p in posts:
         img = first_image(p["blocks"])
+        src = B.asset(POST_HERO[p["path"]][0]) if p["path"] in POST_HERO else (wix_img(img, 960) if img else "")
         t = page_title(p)
         cards.append(f"""<li><a class="postcard" href="{B.url(p['path'])}">
-  <div class="frame">{f'<img src="{wix_img(img, 960)}" alt="" loading="lazy">' if img else ''}</div>
+  <div class="frame">{f'<img src="{src}" alt="" loading="lazy">' if src else ''}</div>
   <div class="txt"><p class="label-sm">{fmt_date(p.get('pub'))}</p><h2>{B.e(t)}</h2><p>{B.e(first_text(p['blocks'])[:180].rsplit(' ', 1)[0])}…</p><span class="tlink">Read the article</span></div>
 </a></li>""")
     schema = [B.person_schema(), B.org_schema(),
