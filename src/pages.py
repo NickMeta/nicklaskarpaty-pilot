@@ -509,6 +509,10 @@ def redirect_files(pages):
             fh.write(f"{old}  {new}  301\n")
         # Gamla PDF-adressen på Wix (CV)
         fh.write("/_files/ugd/f828c5_3c3f0ec01c2c4bd4bee151167dc82887.pdf  /downloads  301\n")
+        # Gratisguiden (PDF) på Wix, 1 121 visningar i Google på 16 månader
+        fh.write("/_files/ugd/f828c5_e9005a275bab4e91a5c383966b7b9282.pdf  /downloads  301\n")
+        for old, new in REDIRECTS_SV:
+            fh.write(f"{old}  {new}  302\n")
     for old, new in rules:
         target = B.url(new)
         B.write(old, f"""<!doctype html><html lang="en"><head><meta charset="utf-8">{"" if B.LIVE else NOINDEX}

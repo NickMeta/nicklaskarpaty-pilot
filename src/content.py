@@ -488,4 +488,22 @@ REDIRECTS = [
     ("/copy-of-terms-and-conditions", "/privacypolicy"),
     ("/termsandconditions", "/privacypolicy#terms"),
     ("/ai-branding-visuals", "/content-ai"),
+    # Fanns som omdirigeringar i Wix (hämtade 2026-12-27)
+    ("/content", "/cinematography-process"),
+    ("/projects-8", "/content-ai"),
+    ("/copy-of-downloads", "/privacypolicy#terms"),
+    # Borttagen Wix-sida som fortfarande visas i Google
+    ("/instagram", "/"),
+]
+
+# Gamla svenska Wix-adresser (404 på Wix i dag, men 44 klick från Google på /sv senaste 16 månaderna).
+# 302 = tillfälligt, eftersom en svensk version kommer. Ta bort raderna när /sv/ byggs.
+REDIRECTS_SV = [
+    ("/sv", "/"),
+    ("/sv/projects", "/cinematography-process"),
+    ("/sv/content", "/cinematography-process"),
+    ("/sv/instagram", "/"),
+    ("/sv/termsandconditions", "/privacypolicy#terms"),
+    ("/sv/ai-branding-visuals", "/content-ai"),
+    ("/sv/*", "/:splat"),
 ]
