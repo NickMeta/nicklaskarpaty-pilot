@@ -97,7 +97,7 @@ def client_logos(items=None):
 def person_schema():
     return {
         "@type": "Person", "@id": SITE + "/#person",
-        "name": NAME, "honorificSuffix": "FSF", "jobTitle": "Cinematographer, Director of Photography",
+        "name": NAME, "alternateName": ["Niklas Karpaty", "Niclas Karpaty"], "honorificSuffix": "FSF", "jobTitle": "Cinematographer, Director of Photography",
         "url": SITE + "/", "image": SITE + "/media/portrait.jpg",
         "email": "mailto:" + EMAIL, "telephone": TEL,
         "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"},

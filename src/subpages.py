@@ -159,12 +159,15 @@ def downloads(page):
     rows = [
         (link("Curriculum Vitae", "Request%20CV"), p("My full list of credits in drama, documentary and branded film. Click to request it by email."),
          [img("media/portrait.jpg", "Nicklas Karpaty, FSF", "portrait-s")]),
+        (f'<a class="req" href="{B.url("/")}media/cinematographers-role-nicklas-karpaty.pdf">Cinematographer\'s Role <span aria-hidden="true">&rarr;</span></a>',
+         p("Free guide: what a cinematographer (DoP) does in pre-production, on the shoot and in post-production, with examples from my own work. PDF, 12 pages, 1.5 MB."),
+         [img("media/img/cinematographers-role-guide.jpg", "Cover of the guide Cinematographer's Role: Insights by Nicklas Karpaty, FSF")]),
         (link("Press kit", "Request%20press%20kit"), p("Biography, portraits and stills, put together for your production, festival or publication."), []),
         (link("Selected work for your project", "Request%20selected%20work"), p("Tell me the genre and the brief, and I'll send the films that are most relevant to it."), []),
     ]
     after = quote(*QUOTES[3])
     split_page(page["path"], "CV & Downloads", "CV & Downloads", "CV & Downloads | Nicklas Karpaty, FSF",
-               "Request the CV, a press kit or selected work from cinematographer Nicklas Karpaty, FSF.", "", rows, after)
+               "Free PDF guide to the cinematographer's role, plus CV, press kit and selected work on request from cinematographer Nicklas Karpaty, FSF.", "", rows, after)
 
 
 def legal(page):
