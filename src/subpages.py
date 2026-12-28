@@ -154,20 +154,24 @@ def ai(page):
 
 
 def downloads(page):
-    def link(label, subject):
-        return f'<a class="req" href="mailto:{EMAIL}?subject={subject}">{label} <span aria-hidden="true">&rarr;</span></a>'
+    def pdf(label, path):
+        return f'<a class="req" href="{B.url("/")}{path}">{label} <span aria-hidden="true">&rarr;</span></a>'
+
+    def by_mail(subject):
+        # Adressen syns i klartext: mejllänkar öppnar ingenting vettigt på datorer utan mejlprogram
+        return f'<p>Request by email: <a class="mail" href="mailto:{EMAIL}?subject={subject}">{EMAIL}</a></p>'
     rows = [
-        (link("Curriculum Vitae", "Request%20CV"), p("My full list of credits in drama, documentary and branded film. Click to request it by email."),
+        (pdf("Curriculum Vitae", "media/files/Nicklas-Karpaty-FSF-CV.pdf"), p("Selected credits in drama, documentary and branded film. January 2027, PDF, one page, 0.8 MB."),
          [img("media/portrait.jpg", "Nicklas Karpaty, FSF", "portrait-s")]),
-        (f'<a class="req" href="{B.url("/")}media/cinematographers-role-nicklas-karpaty.pdf">The Cinematographer\'s Role <span aria-hidden="true">&rarr;</span></a>',
+        (pdf("The Cinematographer's Role", "media/cinematographers-role-nicklas-karpaty.pdf"),
          p("Free guide for directors and producers: what a cinematographer (DoP) does, from the first read of the script to the final grade. With eight questions to settle before day one. 2027 edition, PDF, 14 pages, 4.9 MB."),
          [img("media/img/cinematographers-role-guide.jpg", "Cover of the guide The Cinematographer's Role, 2027 edition, by Nicklas Karpaty, FSF")]),
-        (link("Press kit", "Request%20press%20kit"), p("Biography, portraits and stills, put together for your production, festival or publication."), []),
-        (link("Selected work for your project", "Request%20selected%20work"), p("Tell me the genre and the brief, and I'll send the films that are most relevant to it."), []),
+        ("Press kit", p("Biography, portraits and stills, put together for your production, festival or publication.") + by_mail("Request%20press%20kit"), []),
+        ("Selected work for your project", p("Tell me the genre and the brief, and I'll send the films that are most relevant to it.") + by_mail("Request%20selected%20work"), []),
     ]
     after = quote(*QUOTES[3])
     split_page(page["path"], "CV & Downloads", "CV & Downloads", "CV & Downloads | Nicklas Karpaty, FSF",
-               "Free PDF guide to the cinematographer's role, plus CV, press kit and selected work on request from cinematographer Nicklas Karpaty, FSF.", "", rows, after)
+               "Download the CV of cinematographer Nicklas Karpaty, FSF and a free PDF guide to the cinematographer's role. Press kit and selected work on request.", "", rows, after)
 
 
 def legal(page):

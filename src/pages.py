@@ -520,7 +520,7 @@ def redirect_files(pages):
         for old, new in rules:
             fh.write(f"{old}  {new}  301\n")
         # Gamla PDF-adressen på Wix (CV)
-        fh.write("/_files/ugd/f828c5_3c3f0ec01c2c4bd4bee151167dc82887.pdf  /downloads  301\n")
+        fh.write("/_files/ugd/f828c5_3c3f0ec01c2c4bd4bee151167dc82887.pdf  /media/files/Nicklas-Karpaty-FSF-CV.pdf  301\n")
         # Gratisguiden (PDF) på Wix, 1 121 visningar i Google på 16 månader
         fh.write("/_files/ugd/f828c5_e9005a275bab4e91a5c383966b7b9282.pdf  /media/cinematographers-role-nicklas-karpaty.pdf  301\n")
         # Wix taggsidor, bloggsök och RSS-flöde (saknades i Wix sitemap, hittade 2026-12-28)
