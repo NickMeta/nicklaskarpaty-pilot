@@ -297,7 +297,7 @@ def home():
   <div class="label"><h2 id="{g['key']}-h">{e(g['name'])}</h2><p>{e(g['blurb'])}</p><a class="tlink" href="{url(g['href'])}">More {e(g['name'].split(' &')[0].lower())}</a></div>
   {right}
 </div></section>""")
-    body = f"""{head(title, desc, '/', SITE + '/media/hero-poster.jpg', schema)}
+    body = f"""{head(title, desc, '/', SITE + '/media/share-nicklas-karpaty.jpg', schema)}
 <body>{header()}
 <main id="main">
 <section class="hero" aria-label="Showreel">
