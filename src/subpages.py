@@ -155,13 +155,13 @@ def ai(page):
 
 def downloads(page):
     def pdf(label, path):
-        return f'<a class="req" href="{B.url("/")}{path}">{label} <span aria-hidden="true">&rarr;</span></a>'
+        return f'<a class="req" href="{B.asset(path)}">{label} <span aria-hidden="true">&rarr;</span></a>'
 
     def by_mail(subject):
         # Adressen syns i klartext: mejllänkar öppnar ingenting vettigt på datorer utan mejlprogram
         return f'<p>Request by email: <a class="mail" href="mailto:{EMAIL}?subject={subject}">{EMAIL}</a></p>'
     rows = [
-        (pdf("Curriculum Vitae", "media/files/Nicklas-Karpaty-FSF-CV.pdf"), p("Selected credits in drama, documentary and branded film. January 2027, PDF, one page, 0.8 MB."),
+        (pdf("Curriculum Vitae", "media/files/Nicklas-Karpaty-FSF-CV.pdf"), p("Selected credits in drama, documentary and branded film. PDF, one page, 0.8 MB."),
          [img("media/portrait.jpg", "Nicklas Karpaty, FSF", "portrait-s")]),
         (pdf("The Cinematographer's Role", "media/cinematographers-role-nicklas-karpaty.pdf"),
          p("Free guide for directors and producers: what a cinematographer (DoP) does, from the first read of the script to the final grade. With eight questions to settle before day one. 2027 edition, PDF, 14 pages, 4.9 MB."),
