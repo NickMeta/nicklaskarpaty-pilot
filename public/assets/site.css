@@ -370,6 +370,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer nav a:hover
 .stext .tlink { color: var(--copper-hi); }
 .stext a.req { color: var(--ink); border-bottom: 1px solid var(--copper); padding-bottom: 3px; }
 .stext a.req:hover { color: var(--copper-hi); }
+.stext a.mail { color: var(--copper-hi); text-decoration: underline; text-underline-offset: 3px; }
 .smedia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .smedia img { display: block; width: 100%; height: auto; }
 .smedia:has(> :nth-child(3):last-child) > :first-child { grid-column: 1 / -1; }
