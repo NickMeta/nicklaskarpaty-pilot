@@ -101,6 +101,9 @@ def main(top):
         rel = os.path.relpath(d, tmp)
         if "index.html" not in files or rel == "." or "/" + rel in old:
             continue
+        with open(os.path.join(d, "index.html"), encoding="utf-8") as fh:
+            if 'content="noindex, nofollow"' in fh.read():
+                continue  # Byggd för testadressen (till exempel ett utkast), ska inte ut på riktiga sajten
         dst = os.path.join(out, rel + ".html")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy(os.path.join(d, "index.html"), dst)

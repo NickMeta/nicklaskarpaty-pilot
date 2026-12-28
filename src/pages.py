@@ -23,6 +23,8 @@ def load_all():
         with open(f, encoding="utf-8") as fh:
             data = json.load(fh)
         for item in (data if isinstance(data, list) else [data]):
+            if item.get("draft") and B.LIVE:
+                continue  # Utkast visas bara på testadressen
             pages[item["path"]] = item
     return pages
 
@@ -88,6 +90,8 @@ def embed_target(src):
 # ---------------------------------------------------------------- Brödtext från block
 # Wix-bilder som redan finns lokalt i webbstorlek
 LOCAL_IMG = {
+    "local-fsf-prep": "media/wix/f828c5_72e640f872f44802bcdce97211fe3fd6-fit-1600x1600.jpg",
+    "local-fsf-set": "media/img/fsf-on-set.jpg",
     "f828c5_322523cf0cf04e52b4bdc170a3c029fb~mv2.jpg": "media/img/doc-01.jpg",
     "f828c5_d0af2914fbfb43589dcea7e99f9160a6~mv2.jpg": "media/img/doc-02.jpg",
     "f828c5_22d631f381f049c9adc8bc2d0926284b~mv2.jpg": "media/img/doc-03.jpg",
@@ -324,7 +328,7 @@ def blog_index(posts):
     cards = []
     for p in posts:
         img = first_image(p["blocks"])
-        src = B.asset(POST_HERO[p["path"]][0]) if p["path"] in POST_HERO else (wix_img(img, 960) if img else "")
+        src = B.asset(POST_HERO[p["path"]][0]) if p["path"] in POST_HERO else (img_src(img, 960) if img else "")
         t = page_title(p)
         cards.append(f"""<li><a class="postcard" href="{B.url(p['path'])}">
   <div class="frame">{f'<img src="{src}" alt="" loading="lazy">' if src else ''}</div>
