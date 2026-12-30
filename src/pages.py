@@ -93,6 +93,7 @@ LOCAL_IMG = {
     "local-fsf-prep": "media/img/fsf-cthulhu.jpg",
     "local-fsf-set": "media/img/fsf-svartsjon.jpg",
     "local-fsf-meter": "media/img/fsf-light-meter.jpg",
+    "local-fsf-cam": "media/img/fsf-svartsjon-camera.jpg",
     "f828c5_322523cf0cf04e52b4bdc170a3c029fb~mv2.jpg": "media/img/doc-01.jpg",
     "f828c5_d0af2914fbfb43589dcea7e99f9160a6~mv2.jpg": "media/img/doc-02.jpg",
     "f828c5_22d631f381f049c9adc8bc2d0926284b~mv2.jpg": "media/img/doc-03.jpg",
