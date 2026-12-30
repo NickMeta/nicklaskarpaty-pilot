@@ -90,8 +90,8 @@ def embed_target(src):
 # ---------------------------------------------------------------- Brödtext från block
 # Wix-bilder som redan finns lokalt i webbstorlek
 LOCAL_IMG = {
-    "local-fsf-prep": "media/wix/f828c5_72e640f872f44802bcdce97211fe3fd6-fit-1600x1600.jpg",
-    "local-fsf-set": "media/img/fsf-on-set.jpg",
+    "local-fsf-prep": "media/img/fsf-cthulhu.jpg",
+    "local-fsf-set": "media/img/fsf-svartsjon.jpg",
     "f828c5_322523cf0cf04e52b4bdc170a3c029fb~mv2.jpg": "media/img/doc-01.jpg",
     "f828c5_d0af2914fbfb43589dcea7e99f9160a6~mv2.jpg": "media/img/doc-02.jpg",
     "f828c5_22d631f381f049c9adc8bc2d0926284b~mv2.jpg": "media/img/doc-03.jpg",
